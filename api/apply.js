@@ -2,6 +2,7 @@
 import { put } from '@vercel/blob';
 
 const DUE = ['no rush', 'week', 'day', 'hours'];
+const OUTPUT = ['png', 'exr', 'passes', 'unsure'];
 const recent = new Map(); // 같은 곳에서 연달아 보내는 것을 막는 간단한 제한 (서버가 새로 뜨면 초기화)
 
 const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -59,6 +60,7 @@ export default async function handler(req, res) {
     frames: number(b.frames, 1e6),
     minutes: number(b.minutes, 1e4),
     due: DUE.includes(b.due) ? b.due : '',
+    output: OUTPUT.includes(b.output) ? b.output : '',
     memo: text(b.memo, 2000),
     lang: b.lang === 'en' ? 'en' : 'ko',
     agreed: true,

@@ -23,7 +23,7 @@ for (const f of files) {
 }
 rows.sort((a, b) => a.at.localeCompare(b.at));
 
-const name = (r, k) => (r[k] === 'other' ? r[`${k}_other`] || '목록에 없음' : r[k]);
+const name = (r, k) => (r[k] === 'other' ? r[`${k}_other`] || '목록에 없음' : r[k] || '안 고름');
 const count = (k) => {
   const c = {};
   rows.forEach((r) => (c[name(r, k)] = (c[name(r, k)] || 0) + 1));
@@ -32,10 +32,11 @@ const count = (k) => {
 console.log(`신청 ${rows.length}건`);
 console.log('프로그램:', count('program'));
 console.log('렌더러:', count('renderer'));
+console.log('결과물:', count('output'));
 
 const out = process.argv[2];
 if (out) {
-  const cols = ['at', 'email', 'program', 'program_other', 'renderer', 'renderer_other', 'frames', 'minutes', 'due', 'memo', 'lang', 'file'];
+  const cols = ['at', 'email', 'program', 'program_other', 'renderer', 'renderer_other', 'frames', 'minutes', 'due', 'output', 'memo', 'lang', 'file'];
   // =, +, -, @ 로 시작하는 값은 엑셀이 수식으로 실행할 수 있어서 앞에 '를 붙인다
   const cell = (v) => `"${String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
   writeFileSync(out, '﻿' + [cols.map(cell).join(','), ...rows.map((r) => cols.map((k) => cell(r[k])).join(','))].join('\r\n'));
