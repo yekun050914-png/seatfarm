@@ -1,0 +1,5 @@
+README.md
+tools
+*.csv
+node_modules
+.env*
