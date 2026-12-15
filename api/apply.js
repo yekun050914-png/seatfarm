@@ -44,6 +44,8 @@ export default async function handler(req, res) {
   const email = text(b.email, 200);
   const program = text(b.program, 80);
   const renderer = text(b.renderer, 80);
+  const sizeGB = optionalNumber(b.sizeGB, 100);
+  if (Number.isNaN(sizeGB)) return res.status(400).json({ ok: false });
   const frames = optionalNumber(b.frames, 1e6);
   const minutes = optionalNumber(b.minutes, 1e4);
   if ((frames !== null && !Number.isInteger(frames)) || Number.isNaN(minutes)) {
@@ -65,6 +67,8 @@ export default async function handler(req, res) {
     renderer,
     renderer_other: renderer === 'other' ? text(b.renderer_other, 80) : '',
     kind: program === 'Blender' && renderer === 'Cycles' ? 'test' : 'waitlist',
+    sizeGB,
+    assets: ['none', 'linked', 'unsure'].includes(b.assets) ? b.assets : '',
     frames,
     minutes,
     due: DUE.includes(b.due) ? b.due : '',
