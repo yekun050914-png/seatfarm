@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:light;--wall:#f4f4f4;--ink:#0b0b0c;--mute:#5f5f64;--line:#dcdcde;--pink:#b82c60;--pad:max(4vw,20px);--bar:56px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:var(--bar);-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--wall);color:var(--ink);font:500 17px/1.65 "SUIT Variable",SUIT,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html[lang=en] body{word-break:normal}
@@ -87,10 +87,13 @@ header .go:hover{text-decoration:underline;text-underline-offset:4px}
 .in{max-width:1120px;margin-inline:auto}
 .lead{font-size:18px;color:var(--mute);max-width:36em;margin-top:16px}
 .clock{margin-top:40px;padding:clamp(22px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 60px}
-.knobs{display:grid;gap:26px;align-content:start}.knobs label{display:grid;gap:2px;color:var(--mute)}.knobs output{color:var(--ink);font-weight:650;font-size:19px;font-variant-numeric:tabular-nums}
-.knobs input{width:100%;height:44px;margin:0;accent-color:var(--pink);cursor:pointer}
+.knobs{display:grid;gap:20px}
+.knobs label{display:grid;gap:6px;font-size:16px}
+.knobs input{font:inherit;width:100%;min-height:46px;padding:8px 12px;border:1px solid #aaaab0;border-radius:6px}
+.knobs input:invalid{border-color:var(--pink)}
 .estimate{align-self:center;border-left:1px solid var(--line);padding-left:10%}
 .estimate output{display:block;font-size:clamp(36px,4vw,60px);font-weight:700;line-height:1.3;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:8px 0 20px}
+.estimate output.invalid{font-size:17px;color:var(--pink)}
 .estimate p{color:var(--mute);font-size:16px;max-width:30em}
 #price{margin-top:28px;scroll-margin-top:24px}
 #price strong{font-weight:700}
@@ -116,8 +119,10 @@ summary::after{content:"";width:9px;height:9px;margin:9px 6px 0 0;border:solid v
 details[open] summary::after{transform:rotate(225deg);margin-top:13px}
 details p{padding:0 48px 24px 0;color:var(--mute);max-width:42em}
 
-.apply{margin:0 calc(var(--pad)/2) calc(var(--pad)/2);border-radius:8px;background:#c9245c url(icing.jpg) center/cover;padding:clamp(40px,6vw,92px) clamp(16px,4vw,60px)}
-.apply .sheetcard{background:#fff;border-radius:8px;max-width:720px;margin-inline:auto;padding:clamp(28px,5vw,60px) clamp(20px,5vw,60px)}.apply .lead{margin-top:10px}
+.apply{background:white;border-top:1px solid var(--line);padding:clamp(36px,6vw,88px) var(--pad)}
+.sheetcard{max-width:660px;margin:auto}
+.apply .lead{margin-top:10px}
+#availability{padding:10px 14px;background:#fff2f6;border-left:3px solid var(--pink);font-size:15px}
 form,.fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;margin-top:32px}.all{grid-column:1/-1}form label{display:grid;gap:6px;align-content:start;font-weight:600;font-size:16px}
 form input,form select,form textarea{width:100%;min-height:50px;padding:11px 14px;border:1px solid #c4c4c8;border-radius:6px;background:#fff;font-weight:500}form textarea{resize:vertical;line-height:1.5}
 .ok{grid-template-columns:24px 1fr!important;gap:12px!important;font-weight:500!important;font-size:15px!important;color:var(--mute)}.ok input{width:22px;min-height:22px;height:22px;margin:1px 0 0;accent-color:var(--ink)}
@@ -197,6 +202,19 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
  .quote .btn{max-width:120px}
  .steps article:not(.hero){min-height:70svh}
 }
+@media(max-width:600px){
+ .apply{padding-block:26px}
+ .apply .lead,.ok span{font-size:15px;line-height:1.5}
+ form{margin-top:20px;gap:14px}
+ .project summary{padding-block:10px}
+ html[lang=en] .hero p{font-size:16px;line-height:1.45}
+ html[lang=en] .hero h1{max-width:12em;line-height:1.1}
+ .live{font-size:12px}
+}
+@media(max-width:600px) and (max-height:650px){
+ .steps article.hero{padding-top:16px;gap:10px}
+ .act{margin-top:0}
+}
 @media(prefers-reduced-motion:reduce){.quote{transition:none}}
 </style>
 </head>
@@ -243,7 +261,7 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
   </article>
   <article data-step="4">
    <h2 data-t="s4">프레임 단위 분산 렌더링</h2>
-   <p data-t="s4p">여러 PC가 프레임을 나눠 렌더링합니다. 완성된 PNG 시퀀스나 다층 EXR 파일을 ZIP으로 내려받으세요.</p>
+   <p data-t="s4p">여러 PC에서 프레임을 나눠 렌더링합니다. 완료 후 24시간 안에 PNG 시퀀스나 다층 EXR을 ZIP으로 내려받으세요.</p>
   </article>
  </div>
 </section>
@@ -252,8 +270,8 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
  <h2 data-t="kh">내 PC 렌더 시간 계산기</h2>
  <div class="clock card">
   <div class="knobs">
-   <label><span data-t="k1">프레임당 평균 렌더 시간</span><output id="mV"></output><input id="mI" type="range" min="1" max="60" value="10"></label>
-   <label><span data-t="k2">전체 프레임 수</span><output id="fV"></output><input id="fI" type="range" min="1" max="1440" step="1" value="288"></label>
+   <label><span data-t="k1">프레임당 평균 시간(분)</span><input id="mI" type="number" inputmode="decimal" min="0.01" max="10000" step="any" value="10" required></label>
+   <label><span data-t="k2">전체 프레임 수</span><input id="fI" type="number" inputmode="numeric" min="1" max="1000000" value="288" required></label>
   </div>
   <div class="estimate">
    <strong data-t="local">내 PC 기준 예상 시간</strong>
@@ -282,7 +300,7 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
 <section class="band" id="files"><div class="in files">
  <h2 data-t="dh">파일 보관 및 처리</h2>
  <dl>
-  <div><dt data-t="d1">업로드 후 24시간 보관</dt><dd data-t="d1p">업로드 24시간 후에 원본과 결과물을 삭제합니다. 그때까지 렌더링이 진행 중이면 완료 즉시 삭제합니다.</dd></div>
+  <div><dt data-t="d1">렌더링 완료 후 24시간 보관</dt><dd data-t="d1p">작업이 끝난 시점부터 24시간 안에 결과물을 내려받으세요. 이후 원본과 결과물이 자동으로 삭제됩니다.</dd></div>
   <div><dt data-t="d2">직접 삭제</dt><dd data-t="d2p">작업 화면에서 삭제를 선택하면 원본과 결과물이 함께 삭제됩니다.</dd></div>
   <div><dt data-t="d3">스크립트 실행 제한</dt><dd data-t="d3p">파일에 포함된 스크립트는 실행하지 않습니다. 스크립트로 제어하는 장면은 샘플에서 결과를 확인하세요.</dd></div>
   <div><dt data-t="d4">기밀 프로젝트 제외</dt><dd data-t="d4p">비밀유지계약(NDA)이 적용되거나 외부 공유가 제한된 파일은 테스트에 사용할 수 없습니다.</dd></div>
@@ -299,11 +317,12 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
 
 <section class="apply" id="apply"><div class="sheetcard">
  <h2 data-t="th">무료 테스트 신청</h2>
- <p class="lead" data-t="tl">이메일과 작업 환경을 남겨 주세요. 신청 단계에는 파일 첨부가 없으며, 테스트 가능 여부와 파일 전달 방법은 이메일로 안내합니다.</p>
+ <p class="lead" data-t="tl">신청 후 이메일로 테스트 가능 여부와 파일 전달 방법을 안내합니다.</p>
  <form id="form" novalidate>
   <label class="all"><span data-t="i1">이메일</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
   <label><span data-t="i2">3D 프로그램</span><select name="program" required><option value="" data-t="i0">선택하세요</option><option>Blender</option><option>Cinema 4D</option><option>Houdini</option><option>Maya</option><option>3ds Max</option><option>Unreal Engine</option><option>SketchUp</option><option>Rhino</option><option>ZBrush</option><option>Daz Studio</option><option value="other" data-t="i2o">목록에 없어요</option></select><input name="program_other" maxlength="80" data-ph="i8" placeholder="프로그램 이름" aria-label="프로그램 이름" hidden></label>
   <label><span data-t="i9">렌더러</span><select name="renderer" required><option value="" data-t="i0">선택하세요</option><option>Cycles</option><option>Eevee</option><option>Octane</option><option>Redshift</option><option>Arnold</option><option>V-Ray</option><option>Corona</option><option>Karma</option><option>Unreal Path Tracer</option><option>Enscape</option><option>KeyShot</option><option>Lumion</option><option>D5 Render</option><option value="other" data-t="i2o">목록에 없어요</option></select><input name="renderer_other" maxlength="80" data-ph="i10" placeholder="렌더러 이름" aria-label="렌더러 이름" hidden></label>
+  <p class="all" id="availability" role="status" hidden data-t="notice">현재 무료 테스트는 Blender Cycles만 가능합니다. 선택한 작업 환경은 사전 신청으로 접수하며 지원 일정은 아직 정해지지 않았습니다.</p>
   <details class="all project">
    <summary data-t="optional">프로젝트 세부 정보 (선택)</summary>
    <div class="fields">
@@ -315,8 +334,8 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
    </div>
   </details>
   <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <label class="all ok"><input name="agree" type="checkbox" required><span data-t="i6">이메일과 위에 적은 작업 내용을 모으는 데 동의해요. 테스트 안내에만 쓰고, 테스트가 끝나면 지워요. 미국 회사인 Vercel의 저장소에 보관해요. 동의하지 않으셔도 되지만, 답장드릴 방법이 없어서 신청은 받을 수 없어요.</span></label>
-  <button class="btn all" id="send" type="button" data-t="go">무료 테스트 신청</button>
+  <label class="all ok"><input name="agree" type="checkbox" required><span data-t="i6">이메일과 작업 정보를 테스트·사전 신청 안내에 사용하는 데 동의합니다. 미국 기업 Vercel에 보관하며 테스트 종료 후 삭제합니다. 동의하지 않으면 신청할 수 없습니다.</span></label>
+  <button class="btn all" id="send" type="submit" data-t="go">무료 테스트 신청</button>
   <p class="all said" id="said" role="status"></p>
  </form>
  <p class="all alt" id="alt" hidden><a data-form href="https://tally.so/r/7Xdzx2" target="_blank" rel="noopener" data-t="ask">다른 신청서로 보내기</a></p>
@@ -409,7 +428,7 @@ const EN = {
   "q4": "Preview the full render",
   "eg2": "Sample scene and settings.",
   "h1": "render farm",
-  "sub": "Check the first, middle and last frames of your animation for free before you commit to the full render.",
+  "sub": "Check three free samples before rendering your full animation.",
   "cta": "Apply for a free test",
   "cta2": "Estimate time on my PC",
   "spec": "Blender 5.2–5.3 · Up to 12 GB VRAM · PNG / EXR",
@@ -420,9 +439,9 @@ const EN = {
   "s3": "Approve the render",
   "s3p": "We estimate when the full render will finish from the samples. Review the results and timing, then decide whether to proceed.",
   "s4": "Parallel rendering",
-  "s4p": "Multiple computers render separate frames in parallel. Download your PNG sequence or multilayer EXR files as a ZIP archive.",
+  "s4p": "Multiple computers render frames in parallel. Download the PNG sequence or multilayer EXR as a ZIP within 24 hours of completion.",
   "kh": "Local render time calculator",
-  "k1": "Average time per frame",
+  "k1": "Minutes per frame",
   "k2": "Total frames",
   "local": "Estimated time on your computer",
   "estimate": "This assumes a constant render time per frame. We estimate your SeatFarm finish time after rendering three samples.",
@@ -446,8 +465,8 @@ const EN = {
   "ph": "Test pricing",
   "pl": "Both the samples and the full render are free during testing. No card is required. Launch pricing is still pending.",
   "dh": "File handling",
-  "d1": "24-hour retention",
-  "d1p": "Files and results are deleted 24 hours after upload. If the render is still running then, deletion takes place as soon as it finishes.",
+  "d1": "24 hours after rendering finishes",
+  "d1p": "Download your results within 24 hours of completion. After that, the source files and results are automatically deleted.",
   "d2": "Manual deletion",
   "d2p": "Delete a job to remove both the source file and its results.",
   "d3": "Embedded scripts",
@@ -460,7 +479,7 @@ const EN = {
   "a4": "Can I apply with another renderer?",
   "a4p": "The free test currently runs on Blender Cycles. If you use Eevee, Octane, Redshift, or Cinema 4D, tell us in the form so we can prioritize future support.",
   "th": "Apply for a free test",
-  "tl": "Leave your email, software, and renderer. Apply without uploading a file. We’ll email you about eligibility and how to send your files.",
+  "tl": "We’ll email you about eligibility and file transfer after you apply.",
   "i1": "Email",
   "i2": "3D software",
   "i0": "Select",
@@ -468,6 +487,7 @@ const EN = {
   "i8": "Name of the software",
   "i9": "Renderer",
   "i10": "Name of the renderer",
+  "notice": "Free tests currently cover Blender Cycles only. This request will join the waitlist for your setup. No start date has been set.",
   "optional": "Project details (optional)",
   "i3": "Total frames",
   "i7": "Minutes per frame",
@@ -482,39 +502,115 @@ const EN = {
   "o3": "Multilayer EXR with render passes",
   "o4": "Not sure",
   "i5": "Project notes (include total size for large files)",
-  "i6": "I agree to SeatFarm collecting my email and the project details above. They are used only to reply about the test, stored with Vercel (a US company), and deleted when the test ends. You can say no, but then we have no way to reach you.",
+  "i6": "I agree to the use of my email and project details for test and waitlist updates. Vercel (US) stores them until the test ends. Consent is required to apply.",
   "go": "Submit application",
   "ask": "Use the other form instead",
   "z2": "Run by students who met at Korea University’s software startup club."
 };
 const KO={};$$('[data-t]').forEach(e=>KO[e.dataset.t]=e.textContent);$$('[data-ph]').forEach(e=>KO[e.dataset.ph]=e.placeholder);
-const M={ko:{program:'어떤 3D 프로그램을 쓰시는지 알려 주세요.',renderer:'어떤 렌더러를 쓰시는지 알려 주세요.',mail:'이메일 주소를 확인해 주세요.',agree:'동의에 체크해 주셔야 답장을 드릴 수 있어요.',wait:'전송 중…',sent:'신청이 접수됐습니다. 파일 전송 방법은 이메일로 안내합니다.',fail:'전송에 실패했습니다. 다시 시도하거나 아래 신청서를 이용해 주세요.',title:'SeatFarm 무료 렌더 테스트',live:(n,m)=>`브라우저 렌더링 · ${n} / ${m}`,done:'브라우저 렌더링 완료 · 드래그해서 회전',cnt:(a,b)=>`${b}프레임 중 ${a}프레임 완료`},
-en:{program:'Please tell us which 3D software you use.',renderer:'Please tell us which renderer you use.',mail:'Please check your email address.',agree:'Please tick the box so we can reply to you.',wait:'Sending…',sent:'Thanks, we got it. We will reply by email. Please wait for that before sending a file.',fail:'That did not go through. Your answers are still here. Try again, or use the other form.',title:'SeatFarm free render test',live:(n,m)=>`Your browser is rendering this donut right now. ${n} / ${m}`,done:'Your browser just rendered this donut. Drag to turn it.',cnt:(a,b)=>`${a} of ${b} frames done`}};
+const M={ko:{
+ waitlist:'사전 신청',registered:'사전 신청이 접수됐습니다. 선택한 작업 환경의 지원을 준비할 때 참고하겠습니다.',
+ frames:'프레임 수는 1~1,000,000 사이의 정수로 입력해 주세요.',
+ minutes:'프레임당 시간은 0보다 크고 10,000분 이하로 입력해 주세요.',
+ calcMinutes:'프레임당 시간은 0.01~10,000분으로 입력해 주세요.',
+ program:'어떤 3D 프로그램을 쓰시는지 알려 주세요.',renderer:'어떤 렌더러를 쓰시는지 알려 주세요.',mail:'이메일 주소를 확인해 주세요.',agree:'동의에 체크해 주셔야 답장을 드릴 수 있어요.',wait:'전송 중…',sent:'신청이 접수됐습니다. 파일 전송 방법은 이메일로 안내합니다.',fail:'전송에 실패했습니다. 다시 시도하거나 아래 신청서를 이용해 주세요.',title:'SeatFarm 무료 렌더 테스트',live:(n,m)=>`브라우저 렌더링 · ${n} / ${m}`,done:'브라우저 렌더링 완료 · 드래그해서 회전',cnt:(a,b)=>`${b}프레임 중 ${a}프레임 완료`},
+en:{
+ waitlist:'Join waitlist',registered:'You’re on the waitlist. We’ll use your request to plan support for this setup.',
+ frames:'Enter a whole number from 1 to 1,000,000 for frames.',
+ minutes:'Enter more than 0 and up to 10,000 minutes per frame.',
+ calcMinutes:'Enter 0.01 to 10,000 minutes per frame.',
+ program:'Please tell us which 3D software you use.',renderer:'Please tell us which renderer you use.',mail:'Please check your email address.',agree:'Please tick the box so we can reply to you.',wait:'Sending…',sent:'Thanks, we got it. We will reply by email. Please wait for that before sending a file.',fail:'That did not go through. Your answers are still here. Try again, or use the other form.',title:'SeatFarm free render test',live:(n,m)=>`Browser render · ${n} / ${m}`,done:'Rendered in your browser · Drag to rotate',cnt:(a,b)=>`${a} of ${b} frames done`}};
 const FORM={ko:'https://tally.so/r/7Xdzx2',en:'https://tally.so/r/bZlyd7'};
 let L = 'ko';
 function time() {
- const minutes = Number($('#mI').value);
- const frames = Number($('#fI').value);
- const total = minutes * frames;
- const hours = Math.floor(total / 60);
- const remainder = total % 60;
- const ko = L === 'ko';
- const parts = [];
- if (hours) parts.push(hours.toLocaleString(L) + (ko ? '시간' : ' h'));
- if (remainder) parts.push(remainder + (ko ? '분' : ' min'));
- $('#mV').textContent = minutes + (ko ? '분' : ' min');
- $('#fV').textContent = frames.toLocaleString(L) + (ko ? '프레임' : ' frames');
- $('#endT').textContent = parts.join(' ');
+ const minutes = $('#mI');
+ const frames = $('#fI');
+ const result = $('#endT');
+ if (!minutes.validity.valid || !frames.validity.valid) {
+  result.textContent = minutes.validity.valid ? M[L].frames : M[L].calcMinutes;
+  result.classList.add('invalid');
+  return;
+ }
+ result.classList.remove('invalid');
+ const total = Math.round(minutes.valueAsNumber * frames.valueAsNumber * 60);
+ const units = L === 'ko' ? ['시간', '분', '초'] : [' h', ' min', ' s'];
+ const values = [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60];
+ result.textContent = values.map((v,i) => v ? v.toLocaleString(L) + units[i] : '').filter(Boolean).join(' ');
 }
 const form=$('#form'),said=k=>{$('#said').dataset.k=k||'';$('#said').textContent=k?M[L][k]:''};
 $('#mI').oninput = $('#fI').oninput = time;
-function lang(l){L=l;document.documentElement.lang=l;document.title=M[l].title;const D=l=='ko'?KO:EN;$$('[data-t]').forEach(e=>{if(D[e.dataset.t])e.textContent=D[e.dataset.t]});$$('[data-ph]').forEach(e=>{e.placeholder=D[e.dataset.ph];e.setAttribute('aria-label',D[e.dataset.ph])});$('#toKo').setAttribute('aria-pressed',l=='ko');$('#toEn').setAttribute('aria-pressed',l=='en');$$('[data-form]').forEach(e=>e.href=FORM[l]);time();say();said($('#said').dataset.k)}
-const other=()=>['program','renderer'].forEach(k=>form[k+'_other'].hidden=form[k].value!='other');form.program.onchange=form.renderer.onchange=other;form.onreset=()=>setTimeout(other);
-const send=async()=>{const miss=k=>!form[k].value||form[k].value=='other'&&!form[k+'_other'].value.trim(),bad=!form.email.value.trim()||!form.email.checkValidity()?'mail':miss('program')?'program':miss('renderer')?'renderer':!form.agree.checked?'agree':'';if(bad){said(bad);(bad=='mail'?form.email:form[bad].value=='other'?form[bad+'_other']:form[bad]).focus();return}
- const d=Object.fromEntries(new FormData(form));if(d.website)return;delete d.website;d.agree=true;d.lang=L;d.frames=+d.frames||null;d.minutes=+d.minutes||null;d.email=d.email.trim();
- $('#send').disabled=true;$('#alt').hidden=true;said('wait');
- try{const url=$('meta[name=apply-url]').content;if(!url)throw 0;const a=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});if(!a.ok||!(await a.json()).ok)throw 0;form.reset();said('sent')}catch{said('fail');$('#alt').hidden=false}$('#send').disabled=false};
-$('#send').onclick=send;form.onsubmit=e=>{e.preventDefault();send()};form.onkeydown=e=>{if(e.key=='Enter'&&e.target.matches('input:not([type=checkbox])')&&!e.isComposing&&!$('#send').disabled){e.preventDefault();send()}};
+function lang(l){L=l;document.documentElement.lang=l;document.title=M[l].title;const D=l=='ko'?KO:EN;$$('[data-t]').forEach(e=>{if(D[e.dataset.t])e.textContent=D[e.dataset.t]});$$('[data-ph]').forEach(e=>{e.placeholder=D[e.dataset.ph];e.setAttribute('aria-label',D[e.dataset.ph])});$('#toKo').setAttribute('aria-pressed',l=='ko');$('#toEn').setAttribute('aria-pressed',l=='en');$$('[data-form]').forEach(e=>e.href=FORM[l]);time();say();updateApplication();said($('#said').dataset.k)}
+function updateApplication() {
+ for (const key of ['program','renderer']) {
+  form[key + '_other'].hidden = form[key].value !== 'other';
+ }
+ const program = form.program.value;
+ const renderer = form.renderer.value;
+ const waitlist = Boolean((program && program !== 'Blender') || (renderer && renderer !== 'Cycles'));
+ $('#availability').hidden = !waitlist;
+ const labels = L === 'ko' ? KO : EN;
+ $('#send').textContent = waitlist ? M[L].waitlist : labels.go;
+ $('#apply h2').textContent = waitlist ? M[L].waitlist : labels.th;
+ $('.apply .lead').hidden = waitlist;
+}
+form.program.onchange = form.renderer.onchange = updateApplication;
+form.onreset = () => setTimeout(updateApplication);
+function invalidField() {
+ if (!form.email.validity.valid) return ['mail', form.email];
+ for (const key of ['program','renderer']) {
+  if (!form[key].value) return [key, form[key]];
+  const custom = form[key + '_other'];
+  if (form[key].value === 'other' && !custom.value.trim()) return [key, custom];
+ }
+ for (const key of ['frames','minutes']) {
+  const field = form[key];
+  if (!field.validity.valid || (field.value && field.valueAsNumber <= 0)) {
+   $('.project').open = true;
+   return [key, field];
+  }
+ }
+ if (!form.agree.checked) return ['agree', form.agree];
+}
+async function send() {
+ if ($('#send').disabled) return;
+ const invalid = invalidField();
+ if (invalid) {
+  said(invalid[0]);
+  invalid[1].focus();
+  invalid[1].reportValidity();
+  return;
+ }
+ const data = Object.fromEntries(new FormData(form));
+ if (data.website) return;
+ delete data.website;
+ data.agree = true;
+ data.lang = L;
+ data.frames = form.frames.valueAsNumber || null;
+ data.minutes = form.minutes.valueAsNumber || null;
+ data.email = data.email.trim();
+ const waitlist = !$('#availability').hidden;
+ $('#send').disabled = true;
+ $('#alt').hidden = true;
+ said('wait');
+ try {
+  const url = $('meta[name=apply-url]').content;
+  const response = await fetch(url, {
+   method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+  });
+  if (!response.ok || !(await response.json()).ok) throw new Error('Application failed');
+  form.reset();
+  said(waitlist ? 'registered' : 'sent');
+ } catch {
+  said('fail');
+  $('#alt').hidden = false;
+ } finally {
+  $('#send').disabled = false;
+ }
+}
+form.onsubmit = event => {
+ event.preventDefault();
+ send();
+};
 const pickLang=l=>{lang(l);try{history.replaceState(null,'','#'+l)}catch{}};
 $('#toKo').onclick=()=>pickLang('ko');$('#toEn').onclick=()=>pickLang('en');
 $('#go').onclick=()=>$('[data-step="4"]').scrollIntoView({block:'center'});

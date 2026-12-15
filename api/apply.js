@@ -6,9 +6,11 @@ const OUTPUT = ['png', 'exr', 'passes', 'unsure'];
 const recent = new Map(); // 같은 곳에서 연달아 보내는 것을 막는 간단한 제한 (서버가 새로 뜨면 초기화)
 
 const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
-const number = (v, max) => {
-  const n = Number(v);
-  return v !== null && v !== '' && Number.isFinite(n) && n > 0 && n <= max ? n : null;
+const optionalNumber = (value, max) => {
+  if (value == null || value === '') return null;
+  if (typeof value !== 'number' && typeof value !== 'string') return NaN;
+  const n = Number(value);
+  return n > 0 && n <= max ? n : NaN;
 };
 
 function tooMany(ip) {
@@ -42,6 +44,11 @@ export default async function handler(req, res) {
   const email = text(b.email, 200);
   const program = text(b.program, 80);
   const renderer = text(b.renderer, 80);
+  const frames = optionalNumber(b.frames, 1e6);
+  const minutes = optionalNumber(b.minutes, 1e4);
+  if ((frames !== null && !Number.isInteger(frames)) || Number.isNaN(minutes)) {
+    return res.status(400).json({ ok: false });
+  }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !program || !renderer || b.agree !== true) {
     return res.status(400).json({ ok: false });
   }
@@ -57,8 +64,9 @@ export default async function handler(req, res) {
     program_other: program === 'other' ? text(b.program_other, 80) : '',
     renderer,
     renderer_other: renderer === 'other' ? text(b.renderer_other, 80) : '',
-    frames: number(b.frames, 1e6),
-    minutes: number(b.minutes, 1e4),
+    kind: program === 'Blender' && renderer === 'Cycles' ? 'test' : 'waitlist',
+    frames,
+    minutes,
     due: DUE.includes(b.due) ? b.due : '',
     output: OUTPUT.includes(b.output) ? b.output : '',
     memo: text(b.memo, 2000),

@@ -36,7 +36,7 @@ console.log('결과물:', count('output'));
 
 const out = process.argv[2];
 if (out) {
-  const cols = ['at', 'email', 'program', 'program_other', 'renderer', 'renderer_other', 'frames', 'minutes', 'due', 'output', 'memo', 'lang', 'file'];
+  const cols = ['at', 'email', 'program', 'program_other', 'renderer', 'renderer_other', 'frames', 'minutes', 'due', 'output', 'memo', 'lang', 'file', 'kind'];
   // =, +, -, @ 로 시작하는 값은 엑셀이 수식으로 실행할 수 있어서 앞에 '를 붙인다
   const cell = (v) => `"${String(v ?? '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
   writeFileSync(out, '﻿' + [cols.map(cell).join(','), ...rows.map((r) => cols.map((k) => cell(r[k])).join(','))].join('\r\n'));
