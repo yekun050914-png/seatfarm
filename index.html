@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>SeatFarm 무료 렌더 테스트</title>
-<meta name="claude:search" content="Landing and sign-up page for SeatFarm, a Blender Cycles render service (render farm) looking for free test users. A donut is path traced live in the browser and turns from viewport to three sample frames to a full contact sheet as you scroll. Light, quiet layout, Korean first with an English switch, price comparison, file rules, FAQ and a sign-up form on the page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apply-url" content="/api/apply">
-<meta name="description" content="Blender Cycles 파일을 보내 주시면 3프레임을 먼저 뽑아서 보여 드려요. 지금 무료로 테스트해 보실 분을 찾고 있어요.">
+<meta name="description" content="Blender Cycles 무료 렌더 테스트를 신청하세요. 처음과 중간, 마지막 프레임을 확인한 후 전체 렌더링을 결정할 수 있습니다.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sun-typeface/suit@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
 <style>
-:root{color-scheme:light;--wall:#f4f4f4;--ink:#0b0b0c;--mute:#5f5f64;--line:#dcdcde;--pink:#d8366f;--pad:max(4vw,20px);--bar:56px}
+:root{color-scheme:light;--wall:#f4f4f4;--ink:#0b0b0c;--mute:#5f5f64;--line:#dcdcde;--pink:#b82c60;--pad:max(4vw,20px);--bar:56px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
@@ -24,13 +23,13 @@ p{text-wrap:pretty}
 a{color:inherit}
 button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:26px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:7px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;cursor:pointer}
 .btn:hover{background:#36363a}
-.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #cfcfd2}
-.btn.alt:hover{background:#ebebec}
-
+.btn.alt{background:transparent;color:var(--ink);padding:0 4px;text-decoration:underline;text-underline-offset:5px}
+.btn.alt:hover{color:var(--pink)}
 header{position:sticky;top:0;z-index:5;background:var(--wall);display:flex;align-items:center;gap:24px;height:var(--bar);padding-inline:var(--pad);font-size:15.5px;border-bottom:1px solid #e6e6e8}
-.logo{font-size:17.5px;font-weight:700;letter-spacing:-.03em;text-decoration:none}
+.logo::before{content:"";display:inline-block;width:.51em;height:.51em;border:.19em solid #dc5080;border-radius:50%;vertical-align:-.05em;margin-right:.32em}
+.logo{font-size:21px;font-weight:700;letter-spacing:-.03em;text-decoration:none}
 header nav{display:flex;gap:22px;margin-right:auto}
 header nav a{text-decoration:none;padding:12px 0;color:var(--mute)}
 header nav a:hover{color:var(--ink)}
@@ -44,13 +43,19 @@ header .go:hover{text-decoration:underline;text-underline-offset:4px}
 .view{position:sticky;top:var(--bar);height:calc(100vh - var(--bar));height:calc(100svh - var(--bar));overflow:hidden;background:var(--wall)}
 .view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .view canvas.held{cursor:grabbing}
-.view.still{background:var(--wall) url(donut.jpg) center bottom/auto 58% no-repeat}.view.still:not([data-s="0"]){background-position:right 6% center;background-size:auto 52%}
+.view.still::before{
+ content:"";position:absolute;inset:0 2% 0 45%;
+ background:url(donut.jpg) center/contain no-repeat;
+}
+.view.still[data-s="2"]::before,.view.still[data-s="3"]::before,.view.still[data-s="4"]::before{display:none}
+.still .tri,.still .sheet{background:url(donut.jpg) center/33.333% auto repeat-x}
+.still .sheet{background-size:12.5% 16.6667%;background-repeat:repeat}
 .layer{position:absolute;inset:0;pointer-events:none;visibility:hidden}
 .view[data-s="0"] .l0,.view[data-s="1"] .l1,.view[data-s="2"] .l23,.view[data-s="3"] .l23,.view[data-s="4"] .l4{visibility:visible}
 .live{position:absolute;left:var(--pad);bottom:24px;max-width:15.5em;font-size:14.5px;line-height:1.5;color:var(--mute);font-variant-numeric:tabular-nums}
 .box{position:absolute;right:var(--pad);left:45%}
 .l1 .box{top:0;bottom:0}
-.card{background:#fff;border-radius:14px;box-shadow:0 0 0 1px #e2e2e4,0 14px 34px -18px rgb(0 0 0/.22)}
+.card{background:#fff;border-radius:8px;border:1px solid var(--line)}
 .check{position:absolute;right:0;bottom:8%;width:min(370px,100%);padding:18px 22px;font-size:15.5px}
 .check strong{display:block;font-size:17px;font-weight:700;margin-bottom:8px;overflow-wrap:anywhere}
 .row{display:flex;justify-content:space-between;gap:18px;padding:4px 0}
@@ -66,40 +71,37 @@ header .go:hover{text-decoration:underline;text-underline-offset:4px}
 .sheet{top:7%;bottom:13%}
 .count{position:absolute;top:calc(100% + 10px);left:0;right:0;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
 .steps{position:relative;margin-top:calc(-100vh + var(--bar));margin-top:calc(-100svh + var(--bar));padding-inline:var(--pad);pointer-events:none}
-.steps article{min-height:112vh;width:37%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
+.steps article{min-height:80svh;width:37%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}
 .steps article>*{pointer-events:auto}
-.steps article.hero{width:100%;min-height:calc(100vh - var(--bar));min-height:calc(100svh - var(--bar));justify-content:flex-start;align-items:center;text-align:center;padding-top:clamp(30px,6.4vh,76px);gap:18px}
-.hero h1{max-width:13em}html[lang=en] .hero h1{max-width:none;font-size:clamp(36px,4.5vw,64px)}
-.hero p{font-size:19px;max-width:31em;color:var(--mute);text-wrap:balance}
-.steps p{font-size:18px;color:var(--mute);max-width:27em}
-.act{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
-
+.steps article.hero{width:47%;min-height:calc(100svh - var(--bar));gap:26px}
+.hero h1{font-weight:750;font-size:clamp(48px,5.5vw,94px);letter-spacing:-.055em;line-height:1.09}
+.hero h1 span{display:block}
+.hero .spec{display:block;font-size:15px;font-weight:550;color:var(--mute);letter-spacing:0;text-decoration:none}
+.hero .spec:hover{text-decoration:underline}
+.steps p{font-size:clamp(17px,1.4vw,21px);color:#49494f;max-width:24em}
+.act{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-top:6px}
+@media(min-width:901px){
+ .live{left:45%;right:var(--pad);text-align:center;max-width:none;bottom:7%}
+}
 .band{padding:clamp(72px,9vw,140px) var(--pad)}
 .in{max-width:1120px;margin-inline:auto}
 .lead{font-size:18px;color:var(--mute);max-width:36em;margin-top:16px}
 .clock{margin-top:40px;padding:clamp(22px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px 60px}
 .knobs{display:grid;gap:26px;align-content:start}.knobs label{display:grid;gap:2px;color:var(--mute)}.knobs output{color:var(--ink);font-weight:650;font-size:19px;font-variant-numeric:tabular-nums}
 .knobs input{width:100%;height:44px;margin:0;accent-color:var(--pink);cursor:pointer}
-.who{display:grid;grid-template-columns:1fr 1fr;background:#ececee;border-radius:26px;padding:4px}.who button{border:0;background:none;border-radius:22px;min-height:46px;cursor:pointer;color:var(--mute);font-weight:650}.who button[aria-pressed=true]{background:var(--ink);color:#fff}
-.week .big{font-weight:650;font-size:clamp(22px,2.2vw,30px);line-height:1.3;letter-spacing:-.035em;min-height:1.3em}.week .sub{color:var(--mute);margin:4px 0 22px}
-.day{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;font-size:15px;color:var(--mute);margin-bottom:5px}.day div{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px}.day i,.key i{height:24px;border-radius:3px;background:#ececee}.day .on,.key .on{background:#f6bfd1}.day .w.on,.key .w.on{background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7m0-7l-7 7' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/min(72%,11px) auto no-repeat}.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-top:4px}.key span{display:flex;align-items:center;gap:8px}.key i{width:18px;height:20px;flex:none}.more{font-size:15px;color:var(--pink);min-height:1.65em;margin-left:38px}
-.why dl{margin-top:34px}.why dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 40px;padding:26px 0;border-top:1px solid var(--line);align-items:baseline}.why dt{color:var(--mute);font-size:18px}.why strong{display:block;font-weight:650;font-size:clamp(23px,2.3vw,32px);line-height:1.3;letter-spacing:-.035em}.why span{color:var(--mute)}
+.estimate{align-self:center;border-left:1px solid var(--line);padding-left:10%}
+.estimate output{display:block;font-size:clamp(36px,4vw,60px);font-weight:700;line-height:1.3;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:8px 0 20px}
+.estimate p{color:var(--mute);font-size:16px;max-width:30em}
+#price{margin-top:28px;scroll-margin-top:24px}
+#price strong{font-weight:700}
+.band{background:white;border-top:1px solid var(--line);padding-block:clamp(52px,6vw,100px)}
+#time{background:#faf9fa}
 .fit{width:100%;border-collapse:collapse;margin-top:44px;text-align:left}
 .fit th,.fit td{padding:19px 24px 19px 0;vertical-align:top;border-top:1px solid var(--line)}
 .fit thead th{border:0;padding-block:0 12px;font-weight:500;color:var(--mute);font-size:16px}
 .fit tbody th{width:20%;font-weight:500;color:var(--mute)}
 .fit td:nth-child(2){width:42%;font-weight:650}
 .fit td:nth-child(3){color:var(--mute)}
-
-.bars{padding:clamp(22px,3.4vw,44px);margin-top:44px;display:grid;gap:18px}
-.bar{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:center;gap:20px}
-.bar b{font-weight:650}
-.track{display:flex;align-items:center;gap:16px;height:38px}
-.track i{height:100%;background:#d4d4d7;border-radius:6px;flex:none}
-.track span{white-space:nowrap;font-variant-numeric:tabular-nums}
-.us{padding-bottom:18px;border-bottom:1px solid var(--line)}
-.us .track span{color:var(--pink);font-weight:700;white-space:normal}
-.src{font-size:14.5px;color:var(--mute);margin-top:20px;max-width:56em}
 
 .files{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px 72px}
 .files dl div{padding:22px 0;border-top:1px solid var(--line)}
@@ -114,10 +116,10 @@ summary::after{content:"";width:9px;height:9px;margin:9px 6px 0 0;border:solid v
 details[open] summary::after{transform:rotate(225deg);margin-top:13px}
 details p{padding:0 48px 24px 0;color:var(--mute);max-width:42em}
 
-.apply{margin:0 calc(var(--pad)/2) calc(var(--pad)/2);border-radius:22px;background:#c9245c url(icing.jpg) center/cover;padding:clamp(40px,6vw,92px) clamp(16px,4vw,60px)}
-.apply .sheetcard{background:#fff;border-radius:18px;max-width:720px;margin-inline:auto;padding:clamp(28px,5vw,60px) clamp(20px,5vw,60px)}.apply .lead{margin-top:10px}
+.apply{margin:0 calc(var(--pad)/2) calc(var(--pad)/2);border-radius:8px;background:#c9245c url(icing.jpg) center/cover;padding:clamp(40px,6vw,92px) clamp(16px,4vw,60px)}
+.apply .sheetcard{background:#fff;border-radius:8px;max-width:720px;margin-inline:auto;padding:clamp(28px,5vw,60px) clamp(20px,5vw,60px)}.apply .lead{margin-top:10px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;margin-top:32px}.all{grid-column:1/-1}form label{display:grid;gap:6px;align-content:start;font-weight:600;font-size:16px}
-form input,form select,form textarea{width:100%;min-height:50px;padding:11px 14px;border:1px solid #c4c4c8;border-radius:10px;background:#fff;font-weight:500}form textarea{resize:vertical;line-height:1.5}
+form input,form select,form textarea{width:100%;min-height:50px;padding:11px 14px;border:1px solid #c4c4c8;border-radius:6px;background:#fff;font-weight:500}form textarea{resize:vertical;line-height:1.5}
 .ok{grid-template-columns:24px 1fr!important;gap:12px!important;font-weight:500!important;font-size:15px!important;color:var(--mute)}.ok input{width:22px;min-height:22px;height:22px;margin:1px 0 0;accent-color:var(--ink)}
 form [hidden]{display:none}
 .trap{position:absolute!important;left:-9999px}.btn:disabled{opacity:.55;cursor:default}.said{min-height:1.65em;font-weight:600}.alt a{font-weight:650;color:var(--pink);text-underline-offset:4px}
@@ -144,15 +146,43 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
 }
 @media(max-width:600px){
  form{grid-template-columns:minmax(0,1fr)}
- .week .big{min-height:2.6em}.day div{gap:1px}
- .why dl div{grid-template-columns:minmax(0,1fr);padding:20px 0}.why dt{font-size:16px}
  body{font-size:16.5px}
  header{gap:12px}
  .fit thead{display:none}
+ .fit td:nth-child(3)::before{content:"참고 · "}
+ html[lang=en] .fit td:nth-child(3)::before{content:"Note · "}
  .fit tr{display:grid;padding:16px 0;border-top:1px solid var(--line)}
  .fit tbody tr>*{border:0;padding:0;width:auto!important}
  .fit tbody th,.fit td:nth-child(3){font-size:15.5px}
- .bar{grid-template-columns:1fr;gap:4px}.track{height:30px;gap:12px}.track span{font-size:15.5px}
+ .hero h1{font-size:clamp(36px,10vw,52px)}
+ .act{gap:6px 15px;font-size:15px}
+ .act .btn:first-child{padding:0 15px}
+ .logo{font-size:18px}
+ .lang button{min-width:36px;font-size:14px}
+}
+@media(max-width:900px){
+ .estimate{border:0;border-top:1px solid var(--line);padding:22px 0 0}
+ .steps article.hero{width:100%}
+ .hero h1 span{display:inline}
+ .hero h1{max-width:14em}
+ .view.still::before{inset:0}
+
+}
+@media(max-width:1100px){
+ .quote .row span:first-child{width:auto}
+ .quote .row{justify-content:space-between;gap:8px}
+ .quote .btn{padding-inline:12px}
+}
+@media(max-width:600px){
+ .view[data-s="3"] .tri{max-height:calc(100% - 224px)}
+ .quote{grid-template-columns:1fr;gap:6px}
+ .quote .eg{margin:0;text-align:center}
+ .quote .btn{min-height:38px}
+ .hero h1{font-size:clamp(32px,9.6vw,52px)}
+}
+@media(max-width:900px) and (max-height:730px){
+ .view[data-s="3"] .tri{visibility:hidden}
+ .quote{top:50%;bottom:auto;translate:0 -50%}
 }
 @media(prefers-reduced-motion:reduce){.quote{transition:none}}
 </style>
@@ -160,7 +190,7 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
 <body>
 <header>
  <a class="logo" href="#top">SeatFarm</a>
- <nav><a href="#how" data-t="n1">진행 방식</a><a href="#fit" data-t="n2">파일 조건</a><a href="#price" data-t="n3">가격</a><a href="#files" data-t="n4">파일 보관</a><a href="#faq" data-t="n5">질문</a></nav>
+ <nav><a href="#how" data-t="n1">렌더링 과정</a><a href="#fit" data-t="n2">지원 사양</a><a href="#price" data-t="n3">비용</a><a href="#files" data-t="n4">파일 보관</a><a href="#faq" data-t="n5">자주 묻는 질문</a></nav>
  <div class="lang" role="group" aria-label="Language"><button id="toKo" type="button" aria-pressed="true" lang="ko">한국어</button><button id="toEn" type="button" aria-pressed="false" lang="en">EN</button></div>
  <a class="go" href="#apply" data-t="cta0">테스트 신청</a>
 </header>
@@ -172,124 +202,109 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
   <div class="layer l0"><p class="live" id="live"></p></div>
   <div class="layer l1"><div class="box"><div class="check card"><strong>donut_shot01.blend</strong>
    <div class="row"><span data-t="c1">렌더러</span><span>Cycles</span></div>
-   <div class="row"><span data-t="c2">빠진 텍스처</span><span data-t="c2v">없음</span></div>
-   <div class="row"><span data-t="c3">필요한 VRAM</span><span data-t="c3v">8GB 이하</span></div>
+   <div class="row"><span data-t="c2">누락된 텍스처</span><span data-t="c2v">없음</span></div>
+   <div class="row"><span data-t="c3">필요한 VRAM</span><span data-t="c3v">8 GB 이하</span></div>
    <p class="eg" data-t="eg">예시 화면</p></div></div></div>
   <div class="layer l23"><div class="box tri" id="tri"><div class="caps"><span data-t="f1">첫 프레임</span><span data-t="f2">24번째</span><span data-t="f3">마지막</span></div></div>
-   <div class="quote card"><div><div class="row"><span data-t="q1">전체</span><span data-t="q1v">48프레임</span></div><div class="row"><span data-t="q2">비용</span><span data-t="q2v">무료</span></div><div class="row"><span data-t="q3">예상 시간</span><span data-t="q3v">3프레임 보고 계산</span></div></div><button class="btn" id="go" type="button" data-t="q4">나머지 돌리기</button><p class="eg" data-t="eg2">예시 화면이에요. 누르면 다음으로 넘어가요.</p></div></div>
+   <div class="quote card"><div><div class="row"><span data-t="q1">전체</span><span data-t="q1v">48프레임</span></div><div class="row"><span data-t="q2">비용</span><span data-t="q2v">무료</span></div><div class="row"><span data-t="q3">예상 시간</span><span data-t="q3v">샘플 렌더 후 안내</span></div></div><button class="btn" id="go" type="button" data-t="q4">전체 렌더링 시작</button><p class="eg" data-t="eg2">예시 화면입니다. 버튼을 누르면 다음 단계로 이동합니다.</p></div></div>
   <div class="layer l4"><div class="box sheet" id="sheet"><p class="count" id="count"></p></div></div>
  </div>
  <div class="steps">
   <article class="hero" data-step="0">
-   <h1 data-t="h1">렌더는 저희가 돌릴게요</h1>
-   <p data-t="sub">밤새 컴퓨터를 켜 두지 않아도 돼요. Blender Cycles 파일을 보내 주시면 3프레임을 먼저 보여 드리고, 괜찮다고 하시면 나머지를 돌려요.</p>
-   <div class="act"><a class="btn" href="#apply" data-t="cta">무료 테스트 신청</a><a class="btn alt" href="#time" data-t="cta2">내 렌더 시간 계산하기</a></div>
+   <h1>Blender Cycles <span data-t="h1">렌더팜</span></h1>
+   <p data-t="sub">애니메이션의 처음, 중간, 마지막 프레임을 먼저 렌더링합니다. 샘플 3장을 확인한 뒤 전체 작업을 맡기세요.</p>
+   <div class="act"><a class="btn" href="#apply" data-t="cta">무료 테스트 신청</a><a class="btn alt" href="#time" data-t="cta2">렌더 시간 계산</a></div>
+   <a class="spec" href="#fit" data-t="spec">Blender 4.5 · 최대 100 MB · VRAM 8 GB 이하</a>
   </article>
   <article data-step="1" id="how">
-   <h2 data-t="s1">파일부터 열어 봐요</h2>
-   <p data-t="s1p">텍스처가 빠지진 않았는지, VRAM 안에서 돌아가는지 봐요. 문제가 있으면 돌리기 전에 먼저 말씀드려요.</p>
+   <h2 data-t="s1">프로젝트 파일 검사</h2>
+   <p data-t="s1p">텍스처가 모두 연결돼 있는지, 장면이 GPU 메모리에 들어가는지 확인합니다. 문제가 있으면 렌더링 전에 알려드립니다.</p>
   </article>
   <article data-step="2">
-   <h2 data-t="s2">3프레임만 먼저 돌려요</h2>
-   <p data-t="s2p">처음, 중간, 마지막을 한 장씩 보내 드려요. 내 컴퓨터에서 뽑은 거랑 룩이 같은지 보세요.</p>
+   <h2 data-t="s2">샘플 3장 확인</h2>
+   <p data-t="s2p">첫 프레임과 중간, 마지막 프레임을 내 PC에서 렌더링한 이미지와 비교해 보세요. 조명과 재질이 의도대로 표현됐는지 확인할 수 있습니다.</p>
   </article>
   <article data-step="3">
-   <h2 data-t="s3">괜찮으면 시작을 누르세요</h2>
-   <p data-t="s3p">몇 프레임인지, 언제쯤 끝나는지도 같이 알려 드려요. 시작을 누르기 전에는 더 돌리지 않아요.</p>
+   <h2 data-t="s3">완료 시간 확인 후 시작</h2>
+   <p data-t="s3p">샘플을 기준으로 전체 작업의 예상 완료 시간을 안내합니다. 결과와 일정을 확인하고 시작 버튼을 누르면 나머지 프레임을 렌더링합니다.</p>
   </article>
   <article data-step="4">
-   <h2 data-t="s4">나머지는 여러 대로 나눠 돌려요</h2>
-   <p data-t="s4p">컴퓨터 한 대가 한 프레임씩 맡아요. 다 되면 PNG를 zip으로 받으시면 돼요. 내 컴퓨터는 꺼 두셔도 괜찮아요.</p>
+   <h2 data-t="s4">프레임 단위 분산 렌더링</h2>
+   <p data-t="s4p">여러 PC가 프레임을 나눠 렌더링합니다. 작업이 끝나면 PNG 시퀀스를 ZIP 파일로 내려받을 수 있습니다.</p>
   </article>
  </div>
 </section>
 
 <section class="band" id="time"><div class="in">
- <h2 data-t="kh">내 렌더, 며칠 걸리나요?</h2>
+ <h2 data-t="kh">렌더 시간 계산기</h2>
  <div class="clock card">
   <div class="knobs">
-   <label><span data-t="k1">한 프레임에</span><output id="mV"></output><input id="mI" type="range" min="1" max="60" value="10"></label>
-   <label><span data-t="k2">전체 길이</span><output id="fV"></output><input id="fI" type="range" min="24" max="1440" step="24" value="288"></label>
-   <div class="who" role="group"><button type="button" id="me" aria-pressed="true" data-t="k3">내 컴퓨터로</button><button type="button" id="we" aria-pressed="false" data-t="k4">맡기면</button></div>
+   <label><span data-t="k1">프레임당 평균 렌더 시간</span><output id="mV"></output><input id="mI" type="range" min="1" max="60" value="10"></label>
+   <label><span data-t="k2">전체 프레임 수</span><output id="fV"></output><input id="fI" type="range" min="1" max="1440" step="1" value="288"></label>
   </div>
-  <div class="week"><p class="big" id="endT" aria-live="polite"></p><p class="sub" id="endS"></p>
-   <div id="days" aria-hidden="true"></div>
-   <div class="key" id="key"></div><p class="eg" id="keyS"></p></div>
+  <div class="estimate">
+   <strong data-t="local">내 PC 기준 예상 시간</strong>
+   <output id="endT" for="mI fI" aria-live="polite"></output>
+   <p data-t="estimate">모든 프레임에 같은 시간이 걸린다고 가정합니다. SeatFarm의 예상 완료 시간은 샘플 3장을 렌더링한 뒤 안내합니다.</p>
+  </div>
  </div>
 </div></section>
 
-<section class="band why" style="padding-top:0"><div class="in">
- <h2 data-t="wh">맡기기 전에 걱정되는 것들</h2>
- <dl>
-  <div><dt data-t="b1">내 컴퓨터랑 다르게 나올까 봐</dt><dd><strong data-t="b1s">3프레임 먼저 받아 보고 정하세요</strong><span data-t="b1p">룩이 다르면 거기서 멈추면 돼요.</span></dd></div>
-  <div><dt data-t="b2">실패해도 돈이 나갈까 봐</dt><dd><strong data-t="b2s">테스트 동안은 돈을 안 받아요</strong><span data-t="b2p">카드 번호도 안 물어봐요.</span></dd></div>
-  <div><dt data-t="b3">파일이 계속 남아 있을까 봐</dt><dd><strong data-t="b3s">24시간 뒤에 지워요</strong><span data-t="b3p">다 받으셨으면 그 전에 직접 지우셔도 돼요.</span></dd></div>
-  <div><dt data-t="b4">물어볼 데가 없을까 봐</dt><dd><strong data-t="b4s">만드는 사람이 직접 답장해요</strong><span data-t="b4p">한국어로 편하게 물어보세요.</span></dd></div>
- </dl>
-</div></section>
-
-<section class="band" id="fit" style="padding-top:0"><div class="in">
- <h2 data-t="fh">지금은 이런 파일만 받아요</h2>
- <p class="lead" data-t="fl">애매하면 일단 신청해 주세요. 보고 말씀드릴게요.</p>
- <table class="fit"><thead><tr><th></th><th data-t="fa">돼요</th><th data-t="fb">아직 안 돼요</th></tr></thead><tbody>
-  <tr><th scope="row" data-t="r1">렌더러</th><td>Blender Cycles</td><td data-t="r1b">Eevee, Cinema 4D, Octane, Redshift</td></tr>
-  <tr><th scope="row" data-t="r2">Blender 버전</th><td>4.5</td><td data-t="r2b">다른 버전은 신청할 때 적어 주세요</td></tr>
-  <tr><th scope="row" data-t="r3">파일 크기</th><td data-t="r3a">텍스처 포함 100MB까지</td><td data-t="r3b">100MB 넘는 파일</td></tr>
-  <tr><th scope="row" data-t="r4">VRAM</th><td data-t="r4a">8GB 안에서 돌아가는 장면</td><td data-t="r4b">8GB를 넘는 장면</td></tr>
-  <tr><th scope="row" data-t="r5">결과물</th><td data-t="r5a">PNG 시퀀스(zip)</td><td data-t="r5b">EXR, 렌더 패스, mp4 영상</td></tr>
+<section class="band" id="fit"><div class="in">
+ <h2 data-t="fh">지원 환경 및 파일 사양</h2>
+ <p class="lead" data-t="fl">현재 무료 테스트는 Blender 4.5의 Cycles 프로젝트를 대상으로 합니다.</p>
+ <table class="fit"><thead><tr><th></th><th data-t="fa">지원 사양</th><th data-t="fb">참고 사항</th></tr></thead><tbody>
+  <tr><th scope="row" data-t="r1">렌더러</th><td>Blender Cycles</td><td data-t="r1b">Eevee, Cinema 4D, Octane, Redshift 미지원</td></tr>
+  <tr><th scope="row" data-t="r2">Blender 버전</th><td>4.5</td><td data-t="r2b">다른 버전은 신청 시 버전 기재</td></tr>
+  <tr><th scope="row" data-t="r3">파일 크기</th><td data-t="r3a">최대 100 MB</td><td data-t="r3b">텍스처 포함 용량 기준</td></tr>
+  <tr><th scope="row" data-t="r4">GPU 메모리</th><td data-t="r4a">VRAM 8 GB 이하</td><td data-t="r4b">장면 렌더링에 필요한 메모리 기준</td></tr>
+  <tr><th scope="row" data-t="r5">결과물</th><td data-t="r5a">PNG 시퀀스 (ZIP)</td><td data-t="r5b">EXR, 렌더 패스, MP4 미지원</td></tr>
  </tbody></table>
+ <div id="price">
+  <strong data-t="ph">테스트 비용</strong>
+  <p data-t="pl">샘플 3장과 전체 렌더링 모두 무료입니다. 카드 등록은 필요 없으며 정식 요금은 아직 정해지지 않았습니다.</p>
+ </div>
 </div></section>
 
-<section class="band" id="price" style="padding-top:0"><div class="in">
- <h2 data-t="ph">다른 렌더팜 가격</h2>
- <p class="lead" data-t="pl">RTX 4090 한 장으로 1시간 걸리는 작업 기준이에요. 저희 가격은 테스트해 보고 정할 거예요.</p>
- <div class="bars card" id="bars"></div>
- <p class="src" data-t="pn">blender.farm과 Renderjuice는 Blender 전용이에요. GarageFarm과 RebusFarm은 Cinema 4D 같은 다른 프로그램도 받고, 렌더러 사용료를 따로 받지 않아요. Blender만 쓰신다면 앞의 두 곳과 비교해 보세요.</p>
- <p class="src" data-t="ps">각 회사가 공개한 가격을 2026년 12월에 저희가 직접 환산했어요(1달러 1,400원). 장면이나 할인에 따라 실제 요금은 달라요.</p>
-</div></section>
-
-<section class="band" id="files" style="padding-top:0"><div class="in files">
- <h2 data-t="dh">파일은 24시간 뒤에 지워요</h2>
+<section class="band" id="files"><div class="in files">
+ <h2 data-t="dh">파일 보관 및 처리</h2>
  <dl>
-  <div><dt data-t="d1">올리고 24시간이 지나면 삭제돼요</dt><dd data-t="d1p">그때까지 렌더가 안 끝났으면 끝나는 대로 지워요. 결과물은 그 전에 받아 주세요.</dd></div>
-  <div><dt data-t="d2">먼저 지우셔도 돼요</dt><dd data-t="d2p">작업 화면에 삭제 버튼이 있어요. 누르면 원본이랑 결과물이 같이 지워져요.</dd></div>
-  <div><dt data-t="d3">파일 안의 스크립트는 안 돌려요</dt><dd data-t="d3p">스크립트로 움직이는 장면은 다르게 나올 수 있어요. 3프레임 받으셨을 때 꼭 봐 주세요.</dd></div>
-  <div><dt data-t="d4">공개하면 안 되는 작업은 보내지 마세요</dt><dd data-t="d4p">아직 테스트 중이라 NDA가 걸린 파일은 안 받아요.</dd></div>
+  <div><dt data-t="d1">업로드 후 24시간 보관</dt><dd data-t="d1p">업로드 24시간 후에 원본과 결과물을 삭제합니다. 그때까지 렌더링이 진행 중이면 완료 즉시 삭제합니다.</dd></div>
+  <div><dt data-t="d2">직접 삭제</dt><dd data-t="d2p">작업 화면에서 삭제를 선택하면 원본과 결과물이 함께 삭제됩니다.</dd></div>
+  <div><dt data-t="d3">스크립트 실행 제한</dt><dd data-t="d3p">파일에 포함된 스크립트는 실행하지 않습니다. 스크립트로 제어하는 장면은 샘플에서 결과를 확인하세요.</dd></div>
+  <div><dt data-t="d4">기밀 프로젝트 제외</dt><dd data-t="d4p">비밀유지계약(NDA)이 적용되거나 외부 공유가 제한된 파일은 테스트에 사용할 수 없습니다.</dd></div>
  </dl>
 </div></section>
 
-<section class="band" id="faq" style="padding-top:0"><div class="in files">
+<section class="band" id="faq"><div class="in files">
  <h2 data-t="qh">자주 묻는 질문</h2>
  <div>
- <details open><summary data-t="a1">얼마나 빨라요?</summary><p data-t="a1p">아직 속도를 재는 중이라 몇 배 빠르다고는 말씀 못 드려요. 3프레임을 돌려 보면 전체가 얼마나 걸릴지 나오니까, 그걸 먼저 알려 드릴게요.</p></details>
- <details><summary data-t="a2">테스트가 끝나면 돈이 나가나요?</summary><p data-t="a2p">아니요. 카드 정보를 아예 안 받아요. 가격이 정해지면 이 페이지에 올려 둘게요.</p></details>
- <details><summary data-t="a3">파일은 어디서 돌아가나요?</summary><p data-t="a3p">테스트마다 달라요. 파일을 받기 전에 어디서 돌리는지 메일로 먼저 알려 드리고, 괜찮다고 하시면 시작해요.</p></details>
- <details><summary data-t="a4">Eevee나 Cinema 4D는 언제 돼요?</summary><p data-t="a4p">날짜는 아직 못 정했어요. 신청할 때 뭘 쓰시는지 골라 주시면 많이 쓰시는 것부터 준비할게요.</p></details>
- <details><summary data-t="a5">누가 만들어요?</summary><p data-t="a5p">고려대학교 소프트웨어창업학회에서 만난 학생들이 만들고 있어요. 신청하시면 저희가 직접 답장해요.</p></details>
+ <details><summary data-t="a3">어디에서 렌더링하나요?</summary><p data-t="a3p">작업마다 렌더링 환경이 다릅니다. 파일을 보내기 전에 이메일로 작업 장소를 안내하고 동의를 받습니다.</p></details>
+ <details><summary data-t="a4">다른 렌더러도 신청할 수 있나요?</summary><p data-t="a4p">신청서에 사용 중인 프로그램과 렌더러를 남겨 주세요. 향후 지원 순서를 정할 때 참고합니다. 추가 지원 일정은 아직 정해지지 않았습니다.</p></details>
  </div>
 </div></section>
 
 <section class="apply" id="apply"><div class="sheetcard">
  <h2 data-t="th">무료 테스트 신청</h2>
- <p class="lead" data-t="tl">파일은 아직 안 보내셔도 돼요. 어떤 작업인지만 알려 주시면, 되는지 보고 메일 드릴게요.</p>
+ <p class="lead" data-t="tl">지금은 파일을 첨부할 필요가 없습니다. 작업 정보를 검토한 뒤 테스트 가능 여부와 파일 전달 방법을 이메일로 안내합니다.</p>
  <form id="form" novalidate>
   <label class="all"><span data-t="i1">이메일</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
-  <label><span data-t="i2">3D 프로그램</span><select name="program" required><option value="" data-t="i0">골라 주세요</option><option>Blender</option><option>Cinema 4D</option><option>Houdini</option><option>Maya</option><option>3ds Max</option><option>Unreal Engine</option><option>SketchUp</option><option>Rhino</option><option>ZBrush</option><option>Daz Studio</option><option value="other" data-t="i2o">목록에 없어요</option></select><input name="program_other" maxlength="80" data-ph="i8" placeholder="프로그램 이름" aria-label="프로그램 이름" hidden></label>
-  <label><span data-t="i9">렌더러</span><select name="renderer" required><option value="" data-t="i0">골라 주세요</option><option>Cycles</option><option>Eevee</option><option>Octane</option><option>Redshift</option><option>Arnold</option><option>V-Ray</option><option>Corona</option><option>Karma</option><option>Unreal Path Tracer</option><option>Enscape</option><option>KeyShot</option><option>Lumion</option><option>D5 Render</option><option value="other" data-t="i2o">목록에 없어요</option></select><input name="renderer_other" maxlength="80" data-ph="i10" placeholder="렌더러 이름" aria-label="렌더러 이름" hidden></label>
+  <label><span data-t="i2">3D 프로그램</span><select name="program" required><option value="" data-t="i0">선택하세요</option><option>Blender</option><option>Cinema 4D</option><option>Houdini</option><option>Maya</option><option>3ds Max</option><option>Unreal Engine</option><option>SketchUp</option><option>Rhino</option><option>ZBrush</option><option>Daz Studio</option><option value="other" data-t="i2o">목록에 없어요</option></select><input name="program_other" maxlength="80" data-ph="i8" placeholder="프로그램 이름" aria-label="프로그램 이름" hidden></label>
+  <label><span data-t="i9">렌더러</span><select name="renderer" required><option value="" data-t="i0">선택하세요</option><option>Cycles</option><option>Eevee</option><option>Octane</option><option>Redshift</option><option>Arnold</option><option>V-Ray</option><option>Corona</option><option>Karma</option><option>Unreal Path Tracer</option><option>Enscape</option><option>KeyShot</option><option>Lumion</option><option>D5 Render</option><option value="other" data-t="i2o">목록에 없어요</option></select><input name="renderer_other" maxlength="80" data-ph="i10" placeholder="렌더러 이름" aria-label="렌더러 이름" hidden></label>
   <label><span data-t="i3">전체 프레임 수</span><input name="frames" type="number" inputmode="numeric" min="1" max="1000000"></label>
-  <label><span data-t="i7">한 프레임에 걸리는 시간(분)</span><input name="minutes" type="number" inputmode="decimal" min="0" max="10000" step="any"></label>
-  <label><span data-t="i4">언제까지 필요하세요?</span><select name="due"><option value="no rush" data-t="w1">급하지 않아요</option><option value="week" data-t="w2">일주일 안</option><option value="day" data-t="w3">하루 안</option><option value="hours" data-t="w4">몇 시간 안</option></select></label>
-  <label><span data-t="i11">어떤 결과물이 필요하세요?</span><select name="output"><option value="" data-t="i0">골라 주세요</option><option value="png" data-t="o1">PNG면 돼요</option><option value="exr" data-t="o2">EXR이 필요해요</option><option value="passes" data-t="o3">EXR과 렌더 패스가 필요해요</option><option value="unsure" data-t="o4">잘 모르겠어요</option></select></label>
-  <label class="all"><span data-t="i5">어떤 작업인가요?</span><textarea name="memo" rows="3" maxlength="2000"></textarea></label>
+  <label><span data-t="i7">프레임당 렌더 시간(분)</span><input name="minutes" type="number" inputmode="decimal" min="0" max="10000" step="any"></label>
+  <label><span data-t="i4">희망 완료 시점</span><select name="due"><option value="no rush" data-t="w1">급하지 않아요</option><option value="week" data-t="w2">일주일 안</option><option value="day" data-t="w3">하루 안</option><option value="hours" data-t="w4">몇 시간 안</option></select></label>
+  <label><span data-t="i11">필요한 결과물</span><select name="output"><option value="" data-t="i0">선택하세요</option><option value="png" data-t="o1">PNG 시퀀스</option><option value="exr" data-t="o2">EXR</option><option value="passes" data-t="o3">EXR 및 렌더 패스</option><option value="unsure" data-t="o4">잘 모르겠어요</option></select></label>
+  <label class="all"><span data-t="i5">작업 설명 및 요청 사항</span><textarea name="memo" rows="3" maxlength="2000"></textarea></label>
   <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label class="all ok"><input name="agree" type="checkbox" required><span data-t="i6">이메일과 위에 적은 작업 내용을 모으는 데 동의해요. 테스트 안내에만 쓰고, 테스트가 끝나면 지워요. 미국 회사인 Vercel의 저장소에 보관해요. 동의하지 않으셔도 되지만, 답장드릴 방법이 없어서 신청은 받을 수 없어요.</span></label>
-  <button class="btn all" id="send" type="button" data-t="go">신청 보내기</button>
+  <button class="btn all" id="send" type="button" data-t="go">무료 테스트 신청</button>
   <p class="all said" id="said" role="status"></p>
  </form>
  <p class="all alt" id="alt" hidden><a data-form href="https://tally.so/r/7Xdzx2" target="_blank" rel="noopener" data-t="ask">다른 신청서로 보내기</a></p>
 </div></section>
 </main>
-<footer><span data-t="z1">SeatFarm은 아직 임시 이름이에요</span><span data-t="z2">이용약관, 환불 안내, 개인정보 처리방침은 정식 오픈 전에 올릴게요</span></footer>
+<footer><strong>SeatFarm</strong><span data-t="z2">고려대학교 소프트웨어창업학회에서 만난 학생들이 운영합니다.</span></footer>
 
 <script type="x-shader" id="fs">#version 300 es
 precision highp float;precision highp int;
@@ -351,43 +366,134 @@ void main(){vec4 t=texelFetch(uT,ivec2(gl_FragCoord.xy),0);if(t.a<.5){o=vec4(uBl
 </script>
 <script>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const EN={n1:"How it works",n2:"Files we take",n3:"Price",n4:"Your files",n5:"FAQ",cta0:"Apply",
-h1:"Hand off the render, keep your computer",sub:"No more leaving it on overnight. Send us a Blender Cycles file and we show you three frames first, then run the rest if you like them.",cta:"Apply for a free test",cta2:"Work out my render time",
-c1:"Renderer",c2:"Missing textures",c2v:"None",c3:"Graphics memory",c3v:"Under 8 GB",eg:"Example screen",f1:"First frame",f2:"Frame 24",f3:"Last frame",q1:"Frames",q1v:"48",q2:"Test price",q2v:"Free",q3:"Ready by",q3v:"Estimated from samples",q4:"Render the rest",eg2:"Example screen. The button takes you to the next step.",
-s1:"First, we check your file",s1p:"We look for missing textures and make sure the scene opens on our machines. If something is wrong, we tell you why and do not start the render.",
-s2:"We render the first, middle and last frame",s2p:"Compare them with your own renders and check that the colour and light match.",
-s3:"You decide after seeing them",s3p:"We tell you the frame count and when the job should finish. Nothing else is rendered until you press start.",
-s4:"Several machines share the rest",s4p:"Each machine takes one frame at a time. When they are done, download the PNGs as one zip. You can switch your own computer off.",
-kh:"How long does your render take?",k1:"One frame takes",k2:"Total length",k3:"On my computer",k4:"Hand it off",
-wh:"What people worry about before handing over a render",b1:"It won't match my own render",b1s:"See three frames before you decide",b1p:"If the look is off, stop there.",b2:"I'll pay even if it fails",b2s:"The test is free",b2p:"We don't ask for a card.",b3:"My file will sit on someone's server",b3s:"We delete it after 24 hours",b3p:"You can delete it sooner yourself.",b4:"There will be no one to ask",b4s:"The people building it write back",b4p:"Ask in English or Korean.",
-fh:"We can't take every file yet",fl:"Not sure about yours? Apply anyway and we will check.",fa:"We can take",fb:"Not yet",r1:"Renderer",r1b:"Eevee, Cinema 4D, Octane, Redshift",r2:"Blender version",r2b:"Using another version? Tell us when you apply",r3:"File size",r3a:"Up to 100 MB with textures",r3b:"Files over 100 MB",r4:"Scene weight",r4a:"Scenes that fit in 8 GB of graphics memory",r4b:"Heavier scenes",r5:"You get",r5a:"PNG frames in a zip",r5b:"EXR, render passes, finished video",
-ph:"What do other render farms charge?",pl:"The cost of a job that takes one RTX 4090 an hour. We will set our own price after the test.",pn:"blender.farm and Renderjuice only render Blender. GarageFarm and RebusFarm also take Cinema 4D and other software, with no separate charge for renderer licenses. If you only use Blender, compare with the first two.",ps:"We converted each company's published prices to the same amount of work in December 2026. Your real bill depends on the scene, discounts and queue priority.",
-dh:"We keep your files for 24 hours",d1:"Files are deleted 24 hours after upload",d1p:"If a job is still rendering, we delete it as soon as it finishes. Please download your frames before then.",d2:"You can delete them sooner",d2p:"Press delete on the job page to remove both your file and the results.",d3:"We don't run scripts inside files",d3p:"Scenes driven by scripts may look different, so check for that in your three frames.",d4:"Please don't send work under NDA",d4p:"This is a test. Join with a project you would be comfortable sharing.",
-qh:"Questions",a1:"How fast is it?",a1p:"We are still measuring different scenes, so we don't promise a number. We use the time your three frames took to estimate when the whole job will finish, and tell you before it starts.",a2:"Will I be charged after the test?",a2p:"No. We don't ask for a card. Once we set a price, it will be on this page.",a3:"Where is my file rendered?",a3p:"It can differ from test to test. We email you where it will run before you upload, and start only if you agree.",a4:"When will you support Eevee or Cinema 4D?",a4p:"We don't have a date yet. Pick what you use when you apply, and it will help us decide what comes first.",a5:"Who makes this?",a5p:"A student team that met at a software startup club at Korea University. One of us will answer your application.",
-th:"Apply for a free test",tl:"You don't need to send a file yet. Tell us about your project and we will email you whether it fits.",i1:"Email",i0:"Choose one",i2:"3D software",i2o:"Not on the list",i8:"Name of the software",i9:"Renderer",i10:"Name of the renderer",i3:"Total frames",i4:"When do you need it?",w1:"No rush",w2:"Within a week",w3:"Within a day",w4:"Within hours",i11:"What output do you need?",o1:"PNG is fine",o2:"EXR",o3:"EXR with render passes",o4:"Not sure",i5:"What are you making?",i7:"Minutes per frame",i6:"I agree to SeatFarm collecting my email and the project details above. They are used only to reply about the test, stored with Vercel (a US company), and deleted when the test ends. You can say no, but then we have no way to reach you.",go:"Send application",ask:"Use the other form instead",
-z1:"SeatFarm is a working name",z2:"Terms, refund policy and privacy policy will be published before launch"};
+const EN = {
+  "n1": "Workflow",
+  "n2": "Requirements",
+  "n3": "Pricing",
+  "n4": "Your files",
+  "n5": "FAQ",
+  "cta0": "Apply",
+  "c1": "Renderer",
+  "c2": "Missing textures",
+  "c2v": "None",
+  "c3": "Graphics memory",
+  "c3v": "Up to 8 GB",
+  "eg": "Example screen",
+  "f1": "First frame",
+  "f2": "Frame 24",
+  "f3": "Last frame",
+  "q1": "Frames",
+  "q1v": "48",
+  "q2": "Test price",
+  "q2v": "Free",
+  "q3": "Ready by",
+  "q3v": "After test render",
+  "q4": "Start full render",
+  "eg2": "Demo only. Select the button to preview the next step.",
+  "h1": "render farm",
+  "sub": "Check the first, middle and last frames of your animation for free before you commit to the full render.",
+  "cta": "Apply for a free test",
+  "cta2": "Estimate render time",
+  "spec": "Blender 4.5 · Up to 100 MB · Up to 8 GB VRAM",
+  "s1": "Project check",
+  "s1p": "We check for missing textures and confirm that the scene fits in GPU memory. We flag any issues before rendering.",
+  "s2": "Review three frames",
+  "s2p": "Compare the lighting and materials in the first, middle and last frames with your local renders.",
+  "s3": "Approve the render",
+  "s3p": "We estimate the finish time from the samples. Review the results and timing, then start the full render when ready.",
+  "s4": "Parallel rendering",
+  "s4p": "Multiple computers render separate frames in parallel. Download the finished PNG sequence as a ZIP file.",
+  "kh": "Render time calculator",
+  "k1": "Average time per frame",
+  "k2": "Total frames",
+  "local": "Estimated time on your computer",
+  "estimate": "This assumes a constant render time per frame. We estimate your SeatFarm finish time after rendering three samples.",
+  "fh": "Project requirements",
+  "fl": "The free test currently supports Cycles projects in Blender 4.5.",
+  "fa": "Supported",
+  "fb": "Notes",
+  "r1": "Renderer",
+  "r1b": "Eevee, Cinema 4D, Octane and Redshift are not supported",
+  "r2": "Blender version",
+  "r2b": "For other versions, include the version number in your application",
+  "r3": "File size",
+  "r3a": "Up to 100 MB",
+  "r3b": "Includes textures",
+  "r4": "GPU memory",
+  "r4a": "Up to 8 GB VRAM",
+  "r4b": "Based on the memory required by the scene",
+  "r5": "You get",
+  "r5a": "PNG sequence (ZIP)",
+  "r5b": "EXR, render passes and MP4 are not supported",
+  "ph": "Test pricing",
+  "pl": "Both the samples and the full render are free during testing. No card is required. Launch pricing is still pending.",
+  "dh": "File handling",
+  "d1": "24-hour retention",
+  "d1p": "Files and results are deleted 24 hours after upload. If the render is still running then, deletion takes place as soon as it finishes.",
+  "d2": "Manual deletion",
+  "d2p": "Delete a job to remove both the source file and its results.",
+  "d3": "Embedded scripts",
+  "d3p": "Embedded scripts are disabled. Check the sample frames for any changes to script-driven scenes.",
+  "d4": "Confidential projects",
+  "d4p": "Projects under NDA or subject to sharing restrictions are ineligible.",
+  "qh": "Questions",
+  "a3": "Where will my project run?",
+  "a3p": "The location varies by job. We email you the location and ask for your approval before you share any files.",
+  "a4": "Can I apply with another renderer?",
+  "a4p": "Select your software and renderer to help us prioritize future support. We have no confirmed dates yet.",
+  "th": "Apply for a free test",
+  "tl": "No upload is needed yet. We’ll review your project details and email you about eligibility and how to send your file.",
+  "i1": "Email",
+  "i2": "3D software",
+  "i0": "Select",
+  "i2o": "Not on the list",
+  "i8": "Name of the software",
+  "i9": "Renderer",
+  "i10": "Name of the renderer",
+  "i3": "Total frames",
+  "i7": "Minutes per frame",
+  "i4": "Deadline",
+  "w1": "No rush",
+  "w2": "Within a week",
+  "w3": "Within a day",
+  "w4": "Within hours",
+  "i11": "Requested output",
+  "o1": "PNG sequence",
+  "o2": "EXR",
+  "o3": "EXR with render passes",
+  "o4": "Not sure",
+  "i5": "Project details and requests",
+  "i6": "I agree to SeatFarm collecting my email and the project details above. They are used only to reply about the test, stored with Vercel (a US company), and deleted when the test ends. You can say no, but then we have no way to reach you.",
+  "go": "Submit application",
+  "ask": "Use the other form instead",
+  "z2": "Run by students who met at Korea University’s software startup club."
+};
 const KO={};$$('[data-t]').forEach(e=>KO[e.dataset.t]=e.textContent);$$('[data-ph]').forEach(e=>KO[e.dataset.ph]=e.placeholder);
-const M={ko:{program:'어떤 3D 프로그램을 쓰시는지 알려 주세요.',renderer:'어떤 렌더러를 쓰시는지 알려 주세요.',mail:'이메일 주소를 다시 봐 주세요.',agree:'동의에 체크해 주셔야 답장을 드릴 수 있어요.',wait:'보내는 중이에요…',sent:'신청 잘 받았어요. 메일로 답장드릴게요. 파일은 그때 보내 주세요.',fail:'전송이 안 됐어요. 쓰신 내용은 그대로 있어요. 다시 누르시거나 아래 신청서로 보내 주세요.',title:'SeatFarm 무료 렌더 테스트',live:(n,m)=>`이 도넛은 지금 이 브라우저에서 렌더되고 있어요. ${n} / ${m}`,done:'방금 이 브라우저에서 렌더한 도넛이에요. 잡고 돌려 보세요.',cnt:(a,b)=>`${b}프레임 중 ${a}프레임 완료`,us:'테스트 동안은 무료, 가격은 아직 안 정했어요'},
-en:{program:'Please tell us which 3D software you use.',renderer:'Please tell us which renderer you use.',mail:'Please check your email address.',agree:'Please tick the box so we can reply to you.',wait:'Sending…',sent:'Thanks, we got it. We will reply by email. Please wait for that before sending a file.',fail:'That did not go through. Your answers are still here. Try again, or use the other form.',title:'SeatFarm free render test',live:(n,m)=>`Your browser is rendering this donut right now. ${n} / ${m}`,done:'Your browser just rendered this donut. Drag to turn it.',cnt:(a,b)=>`${a} of ${b} frames done`,us:'Free during the test, price not set yet'}};
-const P=[['SeatFarm'],['blender.farm',2300,3300],['Renderjuice',3100,4900],['GarageFarm',6700,7600],['RebusFarm',8700,9400]];
+const M={ko:{program:'어떤 3D 프로그램을 쓰시는지 알려 주세요.',renderer:'어떤 렌더러를 쓰시는지 알려 주세요.',mail:'이메일 주소를 확인해 주세요.',agree:'동의에 체크해 주셔야 답장을 드릴 수 있어요.',wait:'전송 중…',sent:'신청이 접수됐습니다. 파일 전송 방법은 이메일로 안내합니다.',fail:'전송에 실패했습니다. 다시 시도하거나 아래 신청서를 이용해 주세요.',title:'SeatFarm 무료 렌더 테스트',live:(n,m)=>`브라우저 렌더링 · ${n} / ${m}`,done:'브라우저 렌더링 완료 · 드래그해서 회전',cnt:(a,b)=>`${b}프레임 중 ${a}프레임 완료`},
+en:{program:'Please tell us which 3D software you use.',renderer:'Please tell us which renderer you use.',mail:'Please check your email address.',agree:'Please tick the box so we can reply to you.',wait:'Sending…',sent:'Thanks, we got it. We will reply by email. Please wait for that before sending a file.',fail:'That did not go through. Your answers are still here. Try again, or use the other form.',title:'SeatFarm free render test',live:(n,m)=>`Your browser is rendering this donut right now. ${n} / ${m}`,done:'Your browser just rendered this donut. Drag to turn it.',cnt:(a,b)=>`${a} of ${b} frames done`}};
 const FORM={ko:'https://tally.so/r/7Xdzx2',en:'https://tally.so/r/bZlyd7'};
-let L='ko',off=false;
-const HR=(h,ko)=>ko?!h?'0시':(h<6?'새벽':h<12?'아침':h<18?'낮':h<21?'저녁':'밤')+' '+(h%12||12)+'시':(h%12||12)+(h<12?' am':' pm');
-function time(){const ko=L=='ko',loc=ko?'ko-KR':'en-US',m=+$('#mI').value,f=+$('#fI').value,h=Math.max(1,Math.round(m*f/60)),s=new Date();s.setHours(23,0,0,0);const e=new Date(+s+h*36e5),sec=f/24;
- $('#mV').textContent=ko?m+'분':m+' min';$('#fV').textContent=ko?`${f}프레임 (24fps로 ${sec}초)`:`${f} frames (${sec} s at 24 fps)`;
- const far=h>=24*6,day=ko?(far?`${e.getMonth()+1}월 ${e.getDate()}일`:e.getDate()==s.getDate()?'오늘':e.toLocaleDateString(loc,{weekday:'long'})):e.toLocaleDateString(loc,far?{month:'long',day:'numeric'}:{weekday:'long'});
- let work=0;for(let i=0;i<h;i++){const x=(23+i)%24;if(x>=10&&x<19)work++}
- $('#endT').textContent=off?(ko?'컴퓨터를 계속 쓸 수 있어요':'Your computer stays free'):ko?`오늘 밤 11시에 걸면 ${day} ${HR(e.getHours(),1)}쯤 끝나요`:`Start at 11 pm tonight, done ${day} around ${HR(e.getHours())}`;
- $('#endS').textContent=off?(ko?'저희 쪽에서 언제 끝나는지는 3프레임을 돌려 보고 알려 드려요.':'We tell you when ours will finish once your three frames are done.'):ko?`${h.toLocaleString(loc)}시간 동안 묶여요.${work?` 그중 ${work.toLocaleString(loc)}시간은 일할 시간이에요.`:''}`:`That is ${h.toLocaleString(loc)} ${h>1?'hours':'hour'} tied up${work?`, ${work.toLocaleString(loc)} of them working hours`:''}.`;
- let o='';for(let d=0;d<7;d++){const x=new Date(s);x.setDate(x.getDate()+d);o+=`<div class="day"><span>${x.toLocaleDateString(loc,{weekday:'short'})}</span><div>`;for(let i=0;i<24;i++){const k=d*24+i-23;o+=`<i class="${i>=10&&i<19?'w':''}${!off&&k>=0&&k<h?' on':''}"></i>`}o+='</div></div>'}
- const more=Math.ceil((h-145)/24);$('#days').innerHTML=o+`<p class="more">${!off&&more>0?(ko?`이 뒤로도 ${more}일 더 걸려요`:`and ${more} more ${more>1?'days':'day'}`):''}</p>`;
- $('#key').innerHTML=off?'':`<span><i class="on"></i>${ko?'렌더가 도는 시간':'Rendering'}</span>`+(work?`<span><i class="w on"></i>${ko?'일해야 하는데 컴퓨터를 못 쓰는 시간':'Working hours you lose'}</span>`:'');
- $('#keyS').textContent=off?(ko?'렌더는 저희 쪽에서 돌아서 달력이 비어 있어요.':'Your week is empty because the render runs on our side.'):(work?(ko?'일할 시간은 오전 10시부터 저녁 7시까지로 잡았어요. ':'Working hours are 10 am to 7 pm. '):'')+(ko?'내 컴퓨터로 쉬지 않고 돌렸을 때예요.':'Assumes your computer renders around the clock.');
- $('#me').setAttribute('aria-pressed',!off);$('#we').setAttribute('aria-pressed',off)}
+let L = 'ko';
+function time() {
+ const minutes = Number($('#mI').value);
+ const frames = Number($('#fI').value);
+ const total = minutes * frames;
+ const hours = Math.floor(total / 60);
+ const remainder = total % 60;
+ const ko = L === 'ko';
+ const parts = [];
+ if (hours) parts.push(hours.toLocaleString(L) + (ko ? '시간' : ' h'));
+ if (remainder) parts.push(remainder + (ko ? '분' : ' min'));
+ $('#mV').textContent = minutes + (ko ? '분' : ' min');
+ $('#fV').textContent = frames.toLocaleString(L) + (ko ? '프레임' : ' frames');
+ $('#endT').textContent = parts.join(' ');
+}
 const form=$('#form'),said=k=>{$('#said').dataset.k=k||'';$('#said').textContent=k?M[L][k]:''};
-$('#mI').oninput=$('#fI').oninput=()=>{off=false;time();form.frames.value=$('#fI').value;form.minutes.value=$('#mI').value};$('#me').onclick=()=>{off=false;time()};$('#we').onclick=()=>{off=true;time()};
-function bars(){$('#bars').innerHTML=P.map(([n,a,b])=>{const f=v=>L=='ko'?v.toLocaleString('ko-KR'):'$'+(v/1400).toFixed(1);return `<div class="bar ${a?'':'us'}"><b>${n}</b><div class="track">${a?`<i style="width:${b/9400*54}%"></i><span>${L=='ko'?`${f(a)}~${f(b)}원`:`${f(a)} to ${f(b)}`}</span>`:`<span>${M[L].us}</span>`}</div></div>`}).join('')}
-function lang(l){L=l;document.documentElement.lang=l;document.title=M[l].title;const D=l=='ko'?KO:EN;$$('[data-t]').forEach(e=>{if(D[e.dataset.t])e.textContent=D[e.dataset.t]});$$('[data-ph]').forEach(e=>{e.placeholder=D[e.dataset.ph];e.setAttribute('aria-label',D[e.dataset.ph])});$('#toKo').setAttribute('aria-pressed',l=='ko');$('#toEn').setAttribute('aria-pressed',l=='en');$$('[data-form]').forEach(e=>e.href=FORM[l]);bars();time();say();said($('#said').dataset.k)}
+$('#mI').oninput = $('#fI').oninput = () => {
+ time();
+ form.frames.value = $('#fI').value;
+ form.minutes.value = $('#mI').value;
+};
+function lang(l){L=l;document.documentElement.lang=l;document.title=M[l].title;const D=l=='ko'?KO:EN;$$('[data-t]').forEach(e=>{if(D[e.dataset.t])e.textContent=D[e.dataset.t]});$$('[data-ph]').forEach(e=>{e.placeholder=D[e.dataset.ph];e.setAttribute('aria-label',D[e.dataset.ph])});$('#toKo').setAttribute('aria-pressed',l=='ko');$('#toEn').setAttribute('aria-pressed',l=='en');$$('[data-form]').forEach(e=>e.href=FORM[l]);time();say();said($('#said').dataset.k)}
 const other=()=>['program','renderer'].forEach(k=>form[k+'_other'].hidden=form[k].value!='other');form.program.onchange=form.renderer.onchange=other;form.onreset=()=>setTimeout(other);
 const send=async()=>{const miss=k=>!form[k].value||form[k].value=='other'&&!form[k+'_other'].value.trim(),bad=!form.email.value.trim()||!form.email.checkValidity()?'mail':miss('program')?'program':miss('renderer')?'renderer':!form.agree.checked?'agree':'';if(bad){said(bad);(bad=='mail'?form.email:form[bad].value=='other'?form[bad+'_other']:form[bad]).focus();return}
  const d=Object.fromEntries(new FormData(form));if(d.website)return;delete d.website;d.agree=true;d.lang=L;d.frames=+d.frames||null;d.minutes=+d.minutes||null;d.email=d.email.trim();
@@ -417,8 +523,8 @@ const start=()=>{
   for(let i=0;i<2;i++){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texStorage2D(gl.TEXTURE_2D,1,f32?gl.RGBA32F:gl.RGBA16F,W,H);for(const p of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST);const f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);tx.push(t);fb.push(f)}};
  const frame=now=>{requestAnimationFrame(frame);if(!ready&&N){return}if(!seen||document.hidden){last=0;return}if(dirty){size();dirty=false;slow=0}if(N>=MAX){last=0;return}
   if(last&&N>3){const dt=now-last;slow=dt>110?slow+4:dt>42?slow+1:Math.max(0,slow-1);if(slow>9&&scale>.3){scale*=.62;slow=0;size()}}last=now;
-  const r=view.getBoundingClientRect(),kx=W/r.width,ky=H/r.height,small=r.width<=900,un=Math.min(W,H*1.25);let rc=[0,0,W,H],g=[1,1],mode=0,sh=[0,small?.05:-.2],zm=small?1.12:1.12,fl=wall;
-  if(step==1){mode=1;zm=small?1.6:1.15;sh=small?[0,.11]:[.215*W/un,.06]}
+  const r=view.getBoundingClientRect(),kx=W/r.width,ky=H/r.height,small=r.width<=900,un=Math.min(W,H*1.25);let rc=[0,0,W,H],g=[1,1],mode=0,sh=small ? [0,.05] : [.215*W/un,.015],zm=small ? 1.12 : Math.max(.98,1.55*un/W),fl=wall;
+  if(step==1){mode=1;zm=small?1.6:Math.max(1.15,1.55*un/W);sh=small?[0,.11]:[.215*W/un,.06]}
   if(step>1){const b=$(step==4?'#sheet':'#tri').getBoundingClientRect();rc=[(b.left-r.left)*kx,(r.bottom-b.bottom)*ky,b.width*kx,b.height*ky];g=step<4?[3,1]:b.width/b.height>1.1?[8,6]:[6,8];sh=[0,0];zm=.96;fl=paper}
   const k=matchMedia('(prefers-reduced-motion:reduce)').matches?3:1;
   for(let i=0;i<k&&N<MAX;i++){gl.bindFramebuffer(gl.FRAMEBUFFER,fb[1-cur]);gl.viewport(0,0,W,H);gl.useProgram(A.p);gl.bindTexture(gl.TEXTURE_2D,tx[cur]);const u=A.u;gl.uniform4f(u.uRect,...rc);gl.uniform2f(u.uGrid,...g);gl.uniform2f(u.uShift,...sh);gl.uniform1i(u.uMode,mode);gl.uniform1f(u.uAng,ang);gl.uniform1f(u.uN,N);gl.uniform1f(u.uE,E);gl.uniform1f(u.uZoom,zm);gl.uniform3f(u.uWall,...wall);gl.uniform3f(u.uFloor,...fl);gl.drawArrays(gl.TRIANGLES,0,3);cur=1-cur;N++}
