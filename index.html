@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apply-url" content="/api/apply">
 <meta name="description" content="Blender Cycles 무료 렌더 테스트를 신청하세요. 처음·중간·마지막 프레임을 먼저 보고 전체 렌더링을 맡길지 정할 수 있어요.">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sun-typeface/suit@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
 <style>
 :root{color-scheme:light;--wall:#f4f4f4;--ink:#0b0b0c;--mute:#5f5f64;--line:#dcdcde;--pink:#b82c60;--pad:max(4vw,20px);--bar:56px}
@@ -28,8 +28,10 @@ button,input,select,textarea{font:inherit;letter-spacing:inherit;color:inherit}
 .btn.alt{background:transparent;color:var(--ink);padding:0 4px;text-decoration:underline;text-underline-offset:5px}
 .btn.alt:hover{color:var(--pink)}
 header{position:sticky;top:0;z-index:5;background:var(--wall);display:flex;align-items:center;gap:24px;height:var(--bar);padding-inline:var(--pad);font-size:15.5px;border-bottom:1px solid #e6e6e8}
-.logo::before{content:"";display:inline-block;width:.51em;height:.51em;border:.19em solid #dc5080;border-radius:50%;vertical-align:-.05em;margin-right:.32em}
-.logo{font-size:21px;font-weight:700;letter-spacing:-.03em;text-decoration:none}
+.logo{display:inline-flex;align-items:center;gap:.36em;font-size:21px;line-height:1;text-decoration:none}
+.logo img{width:1.4em;height:1.4em;display:block}
+.logo .wm b{font-weight:900;letter-spacing:-.02em}
+.logo .wm i{font-style:normal;font-weight:250;letter-spacing:.16em;margin-left:.1em}
 header nav{display:flex;gap:22px;margin-right:auto}
 header nav a{text-decoration:none;padding:12px 0;color:var(--mute)}
 header nav a:hover{color:var(--ink)}
@@ -220,7 +222,7 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
 </head>
 <body>
 <header>
- <a class="logo" href="#top">JETFarm</a>
+ <a class="logo" href="#top" aria-label="JETFarm"><img src="logo-mark.png" alt="" width="30" height="30"><span class="wm"><b>JET</b><i>FARM</i></span></a>
  <nav><a href="#how" data-t="n1">렌더링 과정</a><a href="#fit" data-t="n2">지원 사양</a><a href="#price" data-t="n3">비용</a><a href="#files" data-t="n4">파일 보관</a><a href="#faq" data-t="n5">자주 묻는 질문</a></nav>
  <div class="lang" role="group" aria-label="Language"><button id="toKo" type="button" aria-pressed="true" lang="ko">한국어</button><button id="toEn" type="button" aria-pressed="false" lang="en">EN</button></div>
  <a class="go" href="#apply" data-t="cta0">테스트 신청</a>
