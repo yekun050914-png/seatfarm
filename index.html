@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>SeatFarm 무료 렌더 테스트</title>
+<title>JETFarm 무료 렌더 테스트</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apply-url" content="/api/apply">
 <meta name="description" content="Blender Cycles 무료 렌더 테스트를 신청하세요. 처음·중간·마지막 프레임을 먼저 보고 전체 렌더링을 맡길지 정할 수 있어요.">
@@ -220,7 +220,7 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
 </head>
 <body>
 <header>
- <a class="logo" href="#top">SeatFarm</a>
+ <a class="logo" href="#top">JETFarm</a>
  <nav><a href="#how" data-t="n1">렌더링 과정</a><a href="#fit" data-t="n2">지원 사양</a><a href="#price" data-t="n3">비용</a><a href="#files" data-t="n4">파일 보관</a><a href="#faq" data-t="n5">자주 묻는 질문</a></nav>
  <div class="lang" role="group" aria-label="Language"><button id="toKo" type="button" aria-pressed="true" lang="ko">한국어</button><button id="toEn" type="button" aria-pressed="false" lang="en">EN</button></div>
  <a class="go" href="#apply" data-t="cta0">테스트 신청</a>
@@ -276,7 +276,7 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
   <div class="estimate">
    <strong data-t="local">내 PC 기준 예상 시간</strong>
    <output id="endT" for="mI fI" aria-live="polite"></output>
-   <p data-t="estimate">모든 프레임이 같은 시간 걸린다고 보고 계산했어요. SeatFarm에서 언제 끝날지는 샘플 3장을 렌더링한 뒤 알려 드려요.</p>
+   <p data-t="estimate">모든 프레임이 같은 시간 걸린다고 보고 계산했어요. JETFarm에서 언제 끝날지는 샘플 3장을 렌더링한 뒤 알려 드려요.</p>
   </div>
  </div>
  <div class="clock card transfer">
@@ -355,7 +355,7 @@ footer{padding:26px var(--pad) 40px;font-size:14.5px;color:var(--mute);display:f
  <p class="all alt" id="alt" hidden><a data-form href="https://tally.so/r/7Xdzx2" target="_blank" rel="noopener" data-t="ask">다른 신청서로 보내기</a></p>
 </div></section>
 </main>
-<footer><strong>SeatFarm</strong><span data-t="z2">고려대학교 소프트웨어창업학회에서 만난 학생들이 만들고 있어요.</span></footer>
+<footer><strong>JETFarm</strong><span data-t="z2">고려대학교 소프트웨어창업학회에서 만난 학생들이 만들고 있어요.</span></footer>
 
 <script type="x-shader" id="fs">#version 300 es
 precision highp float;precision highp int;
@@ -468,7 +468,7 @@ const EN = {
   "k1": "Minutes per frame",
   "k2": "Total frames",
   "local": "Estimated time on your computer",
-  "estimate": "This assumes a constant render time per frame. We estimate your SeatFarm finish time after rendering three samples.",
+  "estimate": "This assumes a constant render time per frame. We estimate your JETFarm finish time after rendering three samples.",
   "fh": "Project requirements",
   "fl": "The free test supports Cycles projects in Blender 5.2 LTS and 5.3.",
   "fa": "Supported",
@@ -538,14 +538,14 @@ const M={ko:{
  frames:'프레임 수는 1~1,000,000 사이 정수로 적어 주세요.',
  minutes:'프레임당 시간은 0보다 크고 10,000분 이하로 적어 주세요.',
  calcMinutes:'프레임당 시간은 0.01~10,000분 사이로 적어 주세요.',
- program:'어떤 3D 프로그램을 쓰시는지 알려 주세요.',renderer:'어떤 렌더러를 쓰시는지 알려 주세요.',mail:'이메일 주소를 확인해 주세요.',agree:'동의에 체크해 주셔야 답장을 드릴 수 있어요.',wait:'전송 중…',sent:'신청을 받았어요. 파일 보내는 방법은 메일로 알려 드릴게요.',fail:'보내지 못했어요. 적으신 내용은 그대로 있어요. 다시 눌러 보시거나 아래 신청서를 써 주세요.',title:'SeatFarm 무료 렌더 테스트',live:(n,m)=>`브라우저 렌더링 · ${n} / ${m}`,done:'브라우저 렌더링 완료 · 드래그해서 회전',cnt:(a,b)=>`${b}프레임 중 ${a}프레임 완료`},
+ program:'어떤 3D 프로그램을 쓰시는지 알려 주세요.',renderer:'어떤 렌더러를 쓰시는지 알려 주세요.',mail:'이메일 주소를 확인해 주세요.',agree:'동의에 체크해 주셔야 답장을 드릴 수 있어요.',wait:'전송 중…',sent:'신청을 받았어요. 파일 보내는 방법은 메일로 알려 드릴게요.',fail:'보내지 못했어요. 적으신 내용은 그대로 있어요. 다시 눌러 보시거나 아래 신청서를 써 주세요.',title:'JETFarm 무료 렌더 테스트',live:(n,m)=>`브라우저 렌더링 · ${n} / ${m}`,done:'브라우저 렌더링 완료 · 드래그해서 회전',cnt:(a,b)=>`${b}프레임 중 ${a}프레임 완료`},
 en:{
  waitlist:'Join waitlist',registered:'You’re on the waitlist. We’ll use your request to plan support for this setup.',
  sizeGB:'Enter a size greater than 0 and up to 100 GB.', speed:'Enter a speed between 0.01 and 1,000,000 Mbps.',
  frames:'Enter a whole number from 1 to 1,000,000 for frames.',
  minutes:'Enter more than 0 and up to 10,000 minutes per frame.',
  calcMinutes:'Enter 0.01 to 10,000 minutes per frame.',
- program:'Please tell us which 3D software you use.',renderer:'Please tell us which renderer you use.',mail:'Please check your email address.',agree:'Please tick the box so we can reply to you.',wait:'Sending…',sent:'Thanks, we got it. We will reply by email. Please wait for that before sending a file.',fail:'That did not go through. Your answers are still here. Try again, or use the other form.',title:'SeatFarm free render test',live:(n,m)=>`Browser render · ${n} / ${m}`,done:'Rendered in your browser · Drag to rotate',cnt:(a,b)=>`${a} of ${b} frames done`}};
+ program:'Please tell us which 3D software you use.',renderer:'Please tell us which renderer you use.',mail:'Please check your email address.',agree:'Please tick the box so we can reply to you.',wait:'Sending…',sent:'Thanks, we got it. We will reply by email. Please wait for that before sending a file.',fail:'That did not go through. Your answers are still here. Try again, or use the other form.',title:'JETFarm free render test',live:(n,m)=>`Browser render · ${n} / ${m}`,done:'Rendered in your browser · Drag to rotate',cnt:(a,b)=>`${a} of ${b} frames done`}};
 const FORM={ko:'https://tally.so/r/7Xdzx2',en:'https://tally.so/r/bZlyd7'};
 let L = 'ko';
 function uploadTime() {

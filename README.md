@@ -1,6 +1,6 @@
-# SeatFarm 신청 페이지
+# JETFarm 신청 페이지
 
-무료 렌더 테스트 신청을 받는 한 장짜리 페이지예요. SeatFarm은 임시 이름이에요.
+무료 렌더 테스트 신청을 받는 한 장짜리 페이지예요. JETFarm은 후보 이름이에요(이전 임시 이름 SeatFarm). 주소와 저장소 이름은 아직 seatfarm 그대로예요.
 
 공개 주소: https://seatfarm.vercel.app
 
