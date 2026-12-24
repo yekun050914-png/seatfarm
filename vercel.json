@@ -1,5 +1,8 @@
 {
   "regions": ["icn1"],
+  "redirects": [
+    { "source": "/((?!api/).*)", "destination": "https://jetfarm.net/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
