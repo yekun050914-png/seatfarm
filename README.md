@@ -14,6 +14,8 @@
 | `tools/applications.mjs` | 저장된 신청 집계, CSV로 내보내기 |
 | `tools/delete-one.mjs` | 신청 1건 완전 삭제 |
 | `vercel.json` | 서버 지역(서울)과 보안 헤더 |
+| `robots.txt`, `sitemap.xml`, `llms.txt` | 검색엔진·AI 검색용 안내. 주소가 바뀌면 같이 고쳐요 |
+| `og-image.png`, `icon-192.png`, `apple-touch-icon.png` | 링크 미리보기, 검색 결과·홈 화면 아이콘 |
 
 ## 내 컴퓨터에서 보기
 

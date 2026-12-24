@@ -2,11 +2,36 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>JETFarm 무료 렌더 테스트</title>
+<title>JETFarm · Blender Cycles 렌더팜 무료 테스트</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apply-url" content="/api/apply">
-<meta name="description" content="Blender Cycles 무료 렌더 테스트를 신청하세요. 처음·중간·마지막 프레임을 먼저 보고 전체 렌더링을 맡길지 정할 수 있어요.">
-<link rel="icon" href="favicon.png" type="image/png">
+<meta name="description" content="JETFarm은 Blender Cycles 렌더팜이에요. 처음·중간·마지막 프레임 3장을 무료로 먼저 렌더링해 보고, 괜찮으면 전체를 맡기세요. Blender 5.2–5.3, VRAM 최대 12 GB.">
+<link rel="canonical" href="https://seatfarm.vercel.app/">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JETFarm">
+<meta property="og:title" content="JETFarm · Blender Cycles 렌더팜 무료 테스트">
+<meta property="og:description" content="처음·중간·마지막 프레임 3장을 무료로 먼저 렌더링해 보고, 괜찮으면 전체를 맡기세요.">
+<meta property="og:url" content="https://seatfarm.vercel.app/">
+<meta property="og:image" content="https://seatfarm.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://seatfarm.vercel.app/#website","name":"JETFarm","url":"https://seatfarm.vercel.app/","inLanguage":["ko","en"],"publisher":{"@id":"https://seatfarm.vercel.app/#org"}},
+{"@type":"Organization","@id":"https://seatfarm.vercel.app/#org","name":"JETFarm","url":"https://seatfarm.vercel.app/","logo":"https://seatfarm.vercel.app/icon-192.png","description":"고려대학교 소프트웨어창업학회에서 만난 학생들이 만들고 있는 Blender Cycles 렌더팜"},
+{"@type":"Service","name":"JETFarm Blender Cycles 렌더팜","serviceType":"Render farm","provider":{"@id":"https://seatfarm.vercel.app/#org"},"url":"https://seatfarm.vercel.app/","description":"처음·중간·마지막 프레임 3장을 무료로 먼저 렌더링해 보고, 괜찮으면 전체 렌더링을 맡길 수 있어요. Blender 5.2 LTS·5.3 Cycles, VRAM 최대 12 GB, 작업당 최대 20 GB, PNG 시퀀스 또는 다층 EXR."},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"외부 파일이 있는 프로젝트도 맡길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"외부 텍스처, 링크된 .blend, 영상이나 시뮬레이션 캐시는 장면에 따라 못 쓸 수도 있어요. 신청서에 어떤 파일을 쓰는지 적어 주세요. 되는지 확인한 뒤 보내는 방법을 알려 드려요."}},
+{"@type":"Question","name":"어디에서 렌더링하나요?","acceptedAnswer":{"@type":"Answer","text":"지금은 해외 클라우드 서버(미국 회사 RunPod)에서 렌더링해요. 파일을 받기 전에 메일로 한 번 더 알려 드리고, 괜찮다고 하시면 시작해요."}},
+{"@type":"Question","name":"다른 렌더러도 신청할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"지금 무료 테스트는 Blender Cycles만 돼요. Eevee, Octane, Redshift, Cinema 4D를 쓰신다면 신청서에 남겨 주세요. 어떤 것부터 지원할지 정할 때 참고할게요."}}
+]}
+]}
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sun-typeface/suit@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
 <style>
 :root{color-scheme:light;--wall:#f4f4f4;--ink:#0b0b0c;--mute:#5f5f64;--line:#dcdcde;--pink:#b82c60;--pad:max(4vw,20px);--bar:56px}
@@ -540,14 +565,14 @@ const M={ko:{
  frames:'프레임 수는 1~1,000,000 사이 정수로 적어 주세요.',
  minutes:'프레임당 시간은 0보다 크고 10,000분 이하로 적어 주세요.',
  calcMinutes:'프레임당 시간은 0.01~10,000분 사이로 적어 주세요.',
- program:'어떤 3D 프로그램을 쓰시는지 알려 주세요.',renderer:'어떤 렌더러를 쓰시는지 알려 주세요.',mail:'이메일 주소를 확인해 주세요.',agree:'동의에 체크해 주셔야 답장을 드릴 수 있어요.',wait:'전송 중…',sent:'신청을 받았어요. 파일 보내는 방법은 메일로 알려 드릴게요.',fail:'보내지 못했어요. 적으신 내용은 그대로 있어요. 다시 눌러 보시거나 아래 신청서를 써 주세요.',title:'JETFarm 무료 렌더 테스트',live:(n,m)=>`브라우저 렌더링 · ${n} / ${m}`,done:'브라우저 렌더링 완료 · 드래그해서 회전',cnt:(a,b)=>`${b}프레임 중 ${a}프레임 완료`},
+ program:'어떤 3D 프로그램을 쓰시는지 알려 주세요.',renderer:'어떤 렌더러를 쓰시는지 알려 주세요.',mail:'이메일 주소를 확인해 주세요.',agree:'동의에 체크해 주셔야 답장을 드릴 수 있어요.',wait:'전송 중…',sent:'신청을 받았어요. 파일 보내는 방법은 메일로 알려 드릴게요.',fail:'보내지 못했어요. 적으신 내용은 그대로 있어요. 다시 눌러 보시거나 아래 신청서를 써 주세요.',title:'JETFarm · Blender Cycles 렌더팜 무료 테스트',live:(n,m)=>`브라우저 렌더링 · ${n} / ${m}`,done:'브라우저 렌더링 완료 · 드래그해서 회전',cnt:(a,b)=>`${b}프레임 중 ${a}프레임 완료`},
 en:{
  waitlist:'Join waitlist',registered:'You’re on the waitlist. We’ll use your request to plan support for this setup.',
  sizeGB:'Enter a size greater than 0 and up to 100 GB.', speed:'Enter a speed between 0.01 and 1,000,000 Mbps.',
  frames:'Enter a whole number from 1 to 1,000,000 for frames.',
  minutes:'Enter more than 0 and up to 10,000 minutes per frame.',
  calcMinutes:'Enter 0.01 to 10,000 minutes per frame.',
- program:'Please tell us which 3D software you use.',renderer:'Please tell us which renderer you use.',mail:'Please check your email address.',agree:'Please tick the box so we can reply to you.',wait:'Sending…',sent:'Thanks, we got it. We will reply by email. Please wait for that before sending a file.',fail:'That did not go through. Your answers are still here. Try again, or use the other form.',title:'JETFarm free render test',live:(n,m)=>`Browser render · ${n} / ${m}`,done:'Rendered in your browser · Drag to rotate',cnt:(a,b)=>`${a} of ${b} frames done`}};
+ program:'Please tell us which 3D software you use.',renderer:'Please tell us which renderer you use.',mail:'Please check your email address.',agree:'Please tick the box so we can reply to you.',wait:'Sending…',sent:'Thanks, we got it. We will reply by email. Please wait for that before sending a file.',fail:'That did not go through. Your answers are still here. Try again, or use the other form.',title:'JETFarm · Blender Cycles render farm free test',live:(n,m)=>`Browser render · ${n} / ${m}`,done:'Rendered in your browser · Drag to rotate',cnt:(a,b)=>`${a} of ${b} frames done`}};
 const FORM={ko:'https://tally.so/r/7Xdzx2',en:'https://tally.so/r/bZlyd7'};
 let L = 'ko';
 function uploadTime() {
